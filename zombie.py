@@ -45,9 +45,10 @@ CLASSIC_DARK = {
     "panel_dark":        "#080c12",
     "primary_text":      "#39ff14",
     "secondary_text":    "#9be9a8",
-    "dim_text":          "#3a6b4b",
+    "dim_text":          "#4d7c5d",
     "secure_color":      "#39ff14",
     "accent_cyan":       "#38e8ff",
+    "accent_amber":      "#ffbe3b",
     "danger_color":      "#ff3344",
     "danger_dark":       "#a11b28",
     "warning_color":     "#ff9f1c",
@@ -60,6 +61,7 @@ CLASSIC_DARK = {
     "secure_bg":         "rgba(57, 255, 20, 0.14)",
     "danger_bg":         "rgba(255, 51, 68, 0.16)",
     "cyan_bg":           "rgba(56, 232, 255, 0.14)",
+    "amber_bg":          "rgba(255, 190, 59, 0.14)",
     "cam_bg":            "#060a10",
     "cam_secure_bg":     "#091016",
     "grid_stroke":       "#1a2a38",
@@ -68,6 +70,7 @@ CLASSIC_DARK = {
     "tire_hub2":         "#0b1118",
     "bar_fill":          "#39ff14",
     "bar_empty":         "#111c24",
+    "gauge_track":       "#172734",
     # Non-commit cells (recessed fill + muted dashed border)
     "past_0":            "#111720",
     "past_0_stroke":     "#253140",
@@ -100,7 +103,7 @@ CLASSIC_DARK = {
 CLASSIC_LIGHT = {
     "bg_color":          "#f6f8fa",
     "bg_stroke":         "#c8d6cc",
-    "panel_color":       "rgba(255, 255, 255, 0.95)",
+    "panel_color":       "rgba(255, 255, 255, 0.96)",
     "panel_stroke":      "#82b394",
     "panel_dark":        "#e8eef2",
     "primary_text":      "#116329",
@@ -108,6 +111,7 @@ CLASSIC_LIGHT = {
     "dim_text":          "#57606a",
     "secure_color":      "#116329",
     "accent_cyan":       "#0969da",
+    "accent_amber":      "#9a6700",
     "danger_color":      "#cf222e",
     "danger_dark":       "#a40e26",
     "warning_color":     "#bf5700",
@@ -120,6 +124,7 @@ CLASSIC_LIGHT = {
     "secure_bg":         "rgba(26, 127, 55, 0.13)",
     "danger_bg":         "rgba(207, 34, 46, 0.12)",
     "cyan_bg":           "rgba(9, 105, 218, 0.12)",
+    "amber_bg":          "rgba(154, 103, 0, 0.12)",
     "cam_bg":            "#eaeef2",
     "cam_secure_bg":     "#eef4f0",
     "grid_stroke":       "#cfd8df",
@@ -128,6 +133,7 @@ CLASSIC_LIGHT = {
     "tire_hub2":         "#6e7f8d",
     "bar_fill":          "#1a7f37",
     "bar_empty":         "#dfe6eb",
+    "gauge_track":       "#d8e2e9",
     # Non-commit cells (clean light recessed fill + muted dashed border)
     "past_0":            "#ebedf0",
     "past_0_stroke":     "#c9d1d9",
@@ -157,40 +163,182 @@ CLASSIC_LIGHT = {
     "current_stroke":    "#0969da",
 }
 
-# --- MESSAGES ---
+# --- MASSIVELY EXPANDED TACTICAL RADIO TRANSMISSION ARCHIVE (130+ UNIQUE LOGS) ---
 MSG_OVERKILL = [
-    "OVERWHELMING FIREPOWER AT SECTOR {date}. ZERO SURVIVING HOSTILES.",
-    "DRONE OVERWATCH CONFIRMS TOTAL CLEAR ON {date}.",
+    "OVERWHELMING FIREPOWER AT SECTOR {date}. {commits} HOSTILES VAPORIZED.",
+    "UAV OVERWATCH CONFIRMS TOTAL CLEAN SWEEP ON {date}. ZERO SURVIVORS.",
+    "ARTILLERY BARRAGE ON {date}: {commits} CONFIRMED KILLS, ZERO DAMAGE TAKEN.",
+    "SECTOR {date} STERILIZED. BARRICADES UNTOUCHED, AMMO RESERVES FULL.",
+    "AIR SUPERIORITY ESTABLISHED OVER {date}. HORDE COMPLETELY SCATTERED.",
+    "THERMAL SCANNERS SHOW ZERO HEAT SIGNATURES AFTER {date} ASSAULT.",
+    "CLEAN EXECUTION ON {date} ({commits} COMMITS). MORALE AT OUTPOST ALPHA SURGING.",
+    "HEAVY ORDNANCE DEPLOYED AT {date}. PERIMETER EXPANDED BY 200 METERS.",
+    "SNIPER NEST REPORTS 100 PERCENT ACCURACY ACROSS SECTOR {date}.",
+    "SHOCKWAVE CLEARED THE ENTIRE NORTHERN APPROACH ON {date}.",
+    "COMMAND COMMENDATION LOGGED FOR {date}: DOMINANT TACTICAL RESPONSE.",
+    "ALL {commits} TARGETS ELIMINATED BEFORE REACHING THE OUTER WIRE ON {date}.",
+    "AUTONOMOUS TURRETS COOLED DOWN AFTER FLAWLESS {date} DEFENSE.",
+    "SUPPLY CONVOY PASSED SAFELY THROUGH {date} THANKS TO OVERKILL CLEAR.",
+    "SECTOR {date} RECLASSIFIED AS FORTIFIED GREEN ZONE.",
+    "NIGHT VISION FEED CONFIRMS TOTAL SILENCE ACROSS {date} GRID.",
+    "PRECISION STRIKE ON {date} DISMANTLED THE ENTIRE WAVE IN MINUTES.",
+    "OUTPOST WATCHTOWER REPORTS ZERO BREACH ATTEMPTS SURVIVED ON {date}.",
+    "TACTICAL RECORD SET AT {date}: {commits} STRIKES LANDED ON TARGET.",
+    "DRONE RECON DROPPED FLARES OVER {date} — NOTHING LEFT STANDING.",
 ]
+
 MSG_CLEARED = [
-    "CLOSE CALL ON {date}. PERIMETER BARELY SECURED.",
-    "HAND-TO-HAND COMBAT ON {date}. WE HOLD THE LINE.",
+    "CLOSE CALL ON {date}. PERIMETER BARELY HELD WITH {commits} STRIKES.",
+    "HAND-TO-HAND COMBAT AT THE NORTH GATE ON {date}. LINE SECURED.",
+    "LAST MAGAZINE SPENT ON {date}, BUT EVERY HOSTILE DROPPED.",
+    "WATCHTOWER SPOTLIGHT CAUGHT THE FINAL RUNNER ON {date}. CLEAR.",
+    "BARRICADES STRAINED ON {date} — REINFORCEMENT WELDED BEFORE DAWN.",
+    "DISCIPLINED VOLLEY FIRE SAVED SECTOR {date} ({commits} ELIMINATED).",
+    "PERIMETER SENSORS BACK TO GREEN AFTER TOUGH {date} SKIRMISH.",
+    "SHORT-RANGE DEFENSE HELD FIRM AT {date}. NO CASUALTIES REPORTED.",
+    "OUTPOST GENERATOR KEPT RUNNING THROUGH THE {date} STANDOFF.",
+    "TACTICAL CHECKPOINT {date} SECURED RIGHT BEFORE MIDNIGHT.",
+    "SCAVENGER SQUAD RETURNED INTACT AFTER CLEARING {date}.",
+    "FLARE SIGNAL CONFIRMED: SECTOR {date} SURVIVED THE WAVE.",
+    "STEADY FIRE CONTROL NEUTRALIZED ALL THREATS ON {date}.",
+    "GATE LOCKS RE-ENGAGED AFTER HARD-FOUGHT {date} DEFENSE.",
+    "FOG CLEARED AT SUNRISE OVER {date}. SECTOR STILL OURS.",
+    "PERIMETER MOTION ALARMS SILENCED ON {date}. GOOD WORK.",
+    "DEFENSIVE FORMATION HELD WITHOUT BREAKING ON {date}.",
+    "RADIO RELAY TOWER PROTECTED THROUGH {date} NIGHT SHIFT.",
+    "EVERY SINGLE WALKER STOPPED AT THE SANDBAGS ON {date}.",
+    "SECTOR {date} LOGGED AS SECURE. MEDBAY QUIET TONIGHT.",
 ]
+
 MSG_FAILED = [
-    "MAYDAY! BARRICADES BREACHED ON {date}!",
-    "SECTOR {date} OVERRUN. ELIMINATED {commits} BEFORE FALLING BACK.",
+    "HIT-AND-RUN ON {date}: TOOK DOWN {commits} BEFORE TACTICAL RETREAT.",
+    "BARRICADES BREACHED ON {date}, BUT SQUAD ESCAPED ALIVE AFTER {commits} KILLS.",
+    "SECTOR {date} OVERRUN — EVACUATED TO FALLBACK BUNKER WITH {commits} CONFIRMED.",
+    "OUTNUMBERED ON {date}! FOUGHT THROUGH THE GATE ({commits} DOWN) AND KEPT MOVING.",
+    "EMERGENCY FLARE OVER {date}: DELAYED THE HORDE BY {commits}, SURVIVED TO FIGHT AGAIN.",
+    "HEAVY WAVE BROKE OUTER FENCE ON {date}. GUERRILLA COUNTER-STRIKE LANDED {commits}.",
+    "MAYDAY FROM {date}: HELD FOR HOURS ({commits} KILLS), THEN SLIPPED INTO THE SHADOWS.",
+    "AMMO DEPLETED AT {date} AFTER {commits} HITS — EXECUTED CLEAN EXTRACTION.",
+    "PARTIAL DEFENSE ON {date}: {commits} NEUTRALIZED, REGROUPING AT SECTOR BETA.",
+    "PERIMETER LOST ON {date}, YET THE SURVIVAL CHAIN STILL STANDS.",
+    "SMOKE GRENADES COVERED OUR EXIT FROM {date} AFTER {commits} TAKEDOWNS.",
+    "ROOFTOP EXTRACTION SUCCEEDED ON {date} — {commits} WALKERS LEFT BEHIND.",
+    "UNDER HEAVY PRESSURE ON {date}: STRUCK {commits} TARGETS AND VANISHED.",
+    "BRIDGE BLOWN BEHIND US ON {date} AFTER ELIMINATING {commits}.",
+    "TACTICAL WITHDRAWAL AT {date}: LOST THE BLOCK, KEPT OUR LIVES.",
+    "NIGHT AMBUSH ON {date} COST THE GATE, BUT {commits} HOSTILES FELL.",
+    "EMERGENCY PROTOCOL GAMMA ON {date}: {commits} DOWN, MOVING TO HIGH GROUND.",
+    "OVERRUN AT CHECKPOINT {date} — MOBILE SQUAD STILL OPERATIONAL.",
+    "FLASHBANGS CLEARED AN ESCAPE CORRIDOR ON {date} ({commits} CONFIRMED).",
+    "SECTOR {date} COMPROMISED, BUT HEARTBEAT SIGNAL REMAINS ACTIVE.",
 ]
+
 MSG_ZERO = [
-    "RADIO SILENCE ON {date}. SECTOR ASSUMED LOST.",
-    "NO DEFENSIVE ACTION TAKEN ON {date}. WALKERS ROAM FREE.",
+    "RADIO SILENCE ON {date}. NO DEFENSIVE SIGNAL RECEIVED.",
+    "DEAD FREQUENCY ACROSS SECTOR {date}. WALKERS ROAMING UNCONTESTED.",
+    "OUTPOST {date} WENT DARK. ZERO COMMITS DETECTED ON MAINLINE.",
+    "POWER GRID FAILURE ON {date}. PERIMETER UNGUARDED UNTIL DAWN.",
+    "NO MOVEMENT LOGGED AT {date}. HORDE CLAIMED THE INTERSECTION.",
+    "BLACKOUT REPORTED IN SECTOR {date}. AUTOMATIC TURRETS OFFLINE.",
+    "ABANDONED POST ON {date}. RECON DRONE FOUND EMPTY SANDBAGS.",
+    "SILENT NIGHT AT {date} — FOG THICKENED OVER UNDEFENDED STREETS.",
+    "NO TRANSMISSIONS FROM {date}. SATELLITE FLAGS ZONE AS HOSTILE.",
+    "CONTAINMENT LAPSED ON {date}. ZERO SHOTS FIRED.",
+    "UNATTENDED BEACON ON {date}. STATIC ONLY ON CHANNEL 4.",
+    "ZERO ACTIVITY AT {date}. SCAVENGERS ADVISED TO DETOUR AROUND SECTOR.",
+    "PERIMETER MOTION LOGGED NO RESISTANCE ON {date}.",
+    "SIGNAL LOST AT {date}. RE-ESTABLISH LINK AS SOON AS POSSIBLE.",
+    "DARK SECTOR {date}: NO REPOSITORY SIGNATURES FOUND.",
+    "WATCHTOWER LOG EMPTY FOR {date}. ZONE MARKED RED.",
+    "NO FIREPOWER DEPLOYED ON {date}. BARRICADE INTEGRITY ZERO.",
+    "COMMUNICATIONS SEVERED ON {date}. AWAITING OPERATOR RETURN.",
 ]
+
 MSG_GENERIC = [
-    "STATIC... ADJUSTING FREQUENCY...",
-    "OUTPOST ALPHA REPORTING ALL CLEAR...",
-    "SCANNING PERIMETER SENSORS...",
+    "STATIC... CALIBRATING SHORTWAVE FREQUENCY 144.800 MHZ...",
+    "OUTPOST ALPHA REPORTING ALL SENSORS NOMINAL...",
+    "DISTANT SIRENS ECHOING FROM THE EASTERN INDUSTRIAL DISTRICT...",
+    "SATELLITE TELEMETRY SYNCED WITH GITHUB COMMAND MAINFRAME...",
+    "SOLAR ARRAY CHARGING AT 94 PERCENT EFFICIENCY...",
+    "WEATHER INTERCEPT: ACID RAIN FRONT PASSING SOUTH OF SECTOR 7...",
+    "AUTOMATED SUPPLY DRONE EN ROUTE TO COORDINATES 41.01N 28.97E...",
+    "ENCRYPTION KEYS ROTATED — CHANNEL SECURE...",
+    "PERIMETER LIDAR CALIBRATION COMPLETE. ZERO BLIND SPOTS...",
+    "NIGHT WATCH SHIFT HANDOVER COMPLETED AT WATCHTOWER 3...",
+    "INTERCEPTED CIVILIAN BEACON: STAY INSIDE, KEEP COMMITTING...",
+    "BACKUP GENERATOR FUEL RESERVES AT 87 PERCENT...",
+    "LONG-RANGE ANTENNA LOCKED ONTO ORBITAL RELAY SAT-09...",
+    "SEISMIC SENSORS DETECTING LOW RUMBLE THREE KILOMETERS NORTH...",
+    "FIELD MEDIC REPORTS ZERO INFECTIONS INSIDE SAFE ZONE...",
+    "ARMORY INVENTORY CHECKED: COMPILERS LOADED, TESTS ARMED...",
+    "DRONE BATTERY SWAP COMPLETE — RESUMING HIGH-ALTITUDE PATROL...",
+    "CODEBASE INTEGRITY CHECK PASSED. ZERO CORRUPTED SECTORS...",
+    "LISTENING POST 2 DETECTED FAINT MORSE CODE ON BAND 9...",
+    "REMEMBER RULE #1 OF SURVIVAL: NEVER LEAVE A DAY UNCOMMITTED...",
 ]
 
 MSG_BY_STATE = {
-    "standby":  ["SATELLITE UPLINK ONLINE. MONITORING SECTOR FOR FIRST SIGNAL."],
-    "en_route": ["RADAR CONTACT ON THE MOVE. SQUAD EN ROUTE TO INTERCEPT."],
-    "overrun":  ["RED ALERT! MASSIVE HORDE WAVE DETECTED AT OUTER GATE!"],
-    "combat":   ["HOT DROP! WE HAVE ENGAGED THE ENEMY! HOLD THE LINE!"],
-    "secure":   ["SECTOR CLEAR. REBUILDING BARRICADES AND RESTOCKING SUPPLIES."],
-    "overkill": ["AIR SUPERIORITY ESTABLISHED! SECTOR DOMINATED WITH OVERKILL FIREPOWER."],
+    "standby": [
+        "SATELLITE UPLINK ONLINE. MONITORING SECTOR FOR FIRST SIGNAL.",
+        "ORBITAL SCANNER WARMING UP. SYSTEM STANDBY ACTIVE.",
+        "PRE-INVASION DIAGNOSTICS GREEN. ALL TELEMETRY CHANNELS READY.",
+        "AWAITING INITIAL COMMIT TRANSMISSION TO ACTIVATE DEFENSE GRID.",
+        "DEEP SPACE RELAY SYNCED. WATCHING HORIZON FOR EARLY CONTACTS.",
+        "PASSIVE RADAR MODE ENGAGED. ZERO HOSTILES DETECTED YET.",
+    ],
+    "en_route": [
+        "RADAR CONTACT ON THE MOVE! SQUAD EN ROUTE TO INTERCEPT!",
+        "ARMORED RECON ROLLING OUT AT 64 KM/H — COMMIT TO ENGAGE!",
+        "MOTION SENSORS TRIPPED AT MILE MARKER 4. INTERCEPTORS LAUNCHED.",
+        "HEADLIGHTS CUTTING THROUGH THE FOG — WAVE APPROACHING FAST.",
+        "DISPATCHING MOBILE DEFENSE UNIT TO TODAY'S SECTOR!",
+        "CONVOY CLOSING IN ON HOSTILE COORDINATES. WEAPONS FREE ON ARRIVAL.",
+        "ENGINE RPM MAXED — REACHING BARRICADE BEFORE ZOMBIE LANDFALL.",
+        "ALERT: ZERO COMMITS LOGGED TODAY. PUSH CODE TO OPEN FIRE!",
+    ],
+    "overrun": [
+        "RED ALERT! MASSIVE HORDE WAVE DETECTED AT OUTER GATE!",
+        "EMERGENCY SIRENS ACTIVE — MULTIPLE BREACH POINTS ON SECTOR WALL!",
+        "HEAVY HORDE SWARMING THE FENCE! IMMEDIATE CODE PUSH REQUIRED!",
+        "CONTAINMENT CRITICAL! BARRICADE INTEGRITY DROPPING RAPIDLY!",
+        "ALL UNITS TO BATTLE STATIONS — CLASS-4 WAVE AT THE PERIMETER!",
+        "FLASH ALERT: GATE SENSORS OVERLOADED BY INCOMING WALKERS!",
+        "DISTRESS BEACON BROADCASTING ON ALL FREQUENCIES — SEND BACKUP!",
+        "ZERO RESISTANCE DETECTED AGAINST HEAVY WAVE — PUSH TO COUNTER-ATTACK!",
+    ],
+    "combat": [
+        "HOT DROP! WE HAVE ENGAGED THE ENEMY! FIRE AT WILL!",
+        "TARGET LOCK ACQUIRED — HOSTILES ADVANCING THROUGH SMOKE!",
+        "THERMAL OPTICS ACTIVE: ELIMINATE REMAINING TARGETS TO CLEAR SECTOR!",
+        "SNIPER TEAM TRACKING MULTIPLE MOVERS — MORE COMMITS NEEDED!",
+        "PERIMETER UNDER FIRE! KEEP PUSHING TO SEAL THE BREACH!",
+        "WE HAVE THEM IN OUR SIGHTS — FINISH THE WAVE BEFORE MIDNIGHT!",
+        "TRACER ROUNDS LIGHTING UP SECTOR 7 — HALFWAY TO FULL CLEAR!",
+        "DO NOT LET THEM CROSS THE INNER WIRE! KEEP THE PRESSURE ON!",
+    ],
+    "secure": [
+        "SECTOR CLEAR. REBUILDING BARRICADES AND RESTOCKING SUPPLIES.",
+        "ALL HOSTILES NEUTRALIZED. LIDAR SWEEP CONFIRMS GREEN ZONE.",
+        "PERIMETER LOCKED DOWN. WATCHTOWERS ON ROUTINE PATROL.",
+        "SAFE ZONE ESTABLISHED — SURVIVORS RESTING BEHIND REINFORCED WALLS.",
+        "TODAY'S WAVE CRUSHED. RADAR SCREEN COMPLETELY CLEAR.",
+        "MISSION ACCOMPLISHED FOR TODAY. KEEPING SENSORS ARMED FOR TOMORROW.",
+        "OUTPOST DEFENSES HOLDING AT 100 PERCENT INTEGRITY.",
+        "ALL GATES SEALED. QUIET NIGHT OVER SECTOR ALPHA-07.",
+    ],
+    "overkill": [
+        "AIR SUPERIORITY ESTABLISHED! SECTOR DOMINATED WITH OVERKILL FIREPOWER.",
+        "UAV OVERWATCH CRUISING HIGH — ENTIRE VALLEY COMPLETELY STERILIZED.",
+        "OVERKILL CONFIRMED! COMMIT VELOCITY SHATTERED THE ZOMBIE WAVE.",
+        "TACTICAL DRONE SHOWS ZERO MOVEMENT WITHIN 5 KILOMETERS.",
+        "LEGENDARY DEFENSE TODAY — ENEMY FORCES ANNIHILATED ON CONTACT.",
+        "COMMAND HQ SALUTES TODAY'S OVERWHELMING OUTPUT. ZERO THREAT REMAINING.",
+        "MAX-TIER CLEAR! SHOCKWAVES STILL ECHOING ACROSS THE RADAR GRID.",
+        "UNSTOPPABLE MOMENTUM — AIRSPACE AND GROUND 100 PERCENT CONTROLLED.",
+    ],
 }
 
-# --- 10-TIER TACTICAL RANK SYSTEM (with native vector SVG emblems — zero OS emoji drift) ---
-# Tuple: (min_level, rank_name, tier_roman, emblem_id)
+# --- 10-TIER TACTICAL RANK SYSTEM (native SVG vector emblems) ---
 ORDERED_RANKS = [
     (0,   "RECRUIT",       "I",    "chev1"),
     (5,   "SCAVENGER",     "II",   "chev2"),
@@ -211,10 +359,19 @@ _DIFFICULTY_RANGES = {
     "nightmare": (5, 10),
 }
 
-GRAPHQL_QUERY = """
+GRAPHQL_MAIN_QUERY = """
 query ($login: String!) {
   user(login: $login) {
+    repositories(ownerAffiliations: OWNER, first: 100) {
+      totalCount
+      nodes {
+        stargazerCount
+      }
+    }
     contributionsCollection {
+      contributionYears
+      totalCommitContributions
+      restrictedContributionsCount
       contributionCalendar {
         totalContributions
         weeks {
@@ -232,6 +389,14 @@ query ($login: String!) {
 
 def _deterministic_choice(items: list[str], seed: str) -> str:
     return random.Random(seed).choice(items)
+
+
+def _format_compact(num: int) -> str:
+    if num >= 1_000_000:
+        return f"{num / 1_000_000:.1f}M"
+    if num >= 10_000:
+        return f"{num / 1_000:.1f}K"
+    return f"{num:,}"
 
 
 def resolve_today_str(days: list[dict], tz_name: str = "UTC") -> str:
@@ -273,7 +438,6 @@ def calculate_level_info(total_commits: int) -> tuple[int, int, int]:
 
 
 def resolve_rank_info(level: int) -> dict:
-    """Resolve current rank index, tier, and next-rank progression metadata."""
     active_idx = 0
     for idx, (req, _name, _tier, _emb) in enumerate(ORDERED_RANKS):
         if level >= req:
@@ -303,16 +467,6 @@ def resolve_rank_info(level: int) -> dict:
 
 
 def resolve_live_state(today_str: str, first_active_date: str, today_commits: int, today_zombies: int) -> tuple[str, str, str]:
-    """
-    Determine LIVE CAM state (6 distinct tactical states):
-      1. standby  : before invasion start
-      2. overrun  : 0 commits against a heavy wave (>= 4 zombies)
-      3. en_route : 0 commits against standard wave (1-3 zombies)
-      4. combat   : active fight (0 < commits < zombies)
-      5. overkill : overwhelming clear (commits >= zombies + 3 or commits >= 10)
-      6. secure   : perimeter cleared (commits >= zombies)
-    Returns (cam_state, status_label, status_color_key).
-    """
     if today_str < first_active_date:
         return "standby", "SYSTEM STANDBY (UPLINK)", "accent_cyan"
     if today_commits == 0:
@@ -327,7 +481,6 @@ def resolve_live_state(today_str: str, first_active_date: str, today_commits: in
 
 
 def _render_rank_emblem(emblem_id: str, cx: float, cy: float, color: str) -> str:
-    """Render a crisp 20x20 vector military insignia centered at (cx, cy)."""
     if emblem_id == "chev1":
         return f'<polyline points="{cx-7},{cy+3} {cx},{cy-4} {cx+7},{cy+3}" fill="none" stroke="{color}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />'
     if emblem_id == "chev2":
@@ -378,7 +531,6 @@ def _render_rank_emblem(emblem_id: str, cx: float, cy: float, color: str) -> str
             f'<line x1="{cx}" y1="{cy+3.5}" x2="{cx}" y2="{cy+9}" stroke="{color}" stroke-width="1.6" />'
             f'<circle cx="{cx}" cy="{cy}" r="1.8" fill="{color}" />'
         )
-    # crown (LIVING LEGEND)
     return (
         f'<polygon points="{cx-7.5},{cy+5} {cx-7.5},{cy-4} {cx-3},{cy+0.5} {cx},{cy-6.5} {cx+3},{cy+0.5} {cx+7.5},{cy-4} {cx+7.5},{cy+5}" '
         f'fill="none" stroke="{color}" stroke-width="1.7" stroke-linejoin="round" />'
@@ -386,29 +538,18 @@ def _render_rank_emblem(emblem_id: str, cx: float, cy: float, color: str) -> str
     )
 
 
-def get_contribution_data(username: str = USERNAME, token: str = TOKEN, timeout: int = 20) -> list[dict]:
-    if not token:
-        raise RuntimeError("GITHUB_TOKEN is missing. Provide a valid token via environment or action input.")
-    if not username:
-        raise RuntimeError("GITHUB_USERNAME is empty.")
-
-    print(f"[INTEL] Fetching live GitHub contribution data for '{username}'...")
-    payload = json.dumps({
-        "query": GRAPHQL_QUERY,
-        "variables": {"login": username},
-    }).encode("utf-8")
-
+def _post_graphql(query: str, variables: dict, token: str, timeout: int = 20) -> dict:
+    payload = json.dumps({"query": query, "variables": variables}).encode("utf-8")
     req = urllib.request.Request(
         "https://api.github.com/graphql",
         data=payload,
         headers={
             "Authorization": f"Bearer {token}",
             "Content-Type": "application/json",
-            "User-Agent": "github-zombie-graph/2.2",
+            "User-Agent": "github-zombie-graph/2.3",
         },
         method="POST",
     )
-
     try:
         with urllib.request.urlopen(req, timeout=timeout) as resp:
             status = getattr(resp, "status", 200)
@@ -421,23 +562,78 @@ def get_contribution_data(username: str = USERNAME, token: str = TOKEN, timeout:
 
     if status != 200:
         raise RuntimeError(f"Unexpected HTTP status {status} from GitHub GraphQL API.")
-
     data = json.loads(body)
     if data.get("errors"):
         raise RuntimeError(f"GitHub GraphQL errors: {data['errors']}")
+    return data
 
+
+def get_github_profile_data(username: str = USERNAME, token: str = TOKEN, timeout: int = 20) -> dict:
+    """
+    Fetch 1-year calendar + owned repo count + total stars + all-time GitHub commits across all contribution years.
+    Uses parameterized GraphQL variables ($login) and at most 2 API calls total.
+    """
+    if not token:
+        raise RuntimeError("GITHUB_TOKEN is missing. Provide a valid token via environment or action input.")
+    if not username:
+        raise RuntimeError("GITHUB_USERNAME is empty.")
+
+    print(f"[INTEL] Fetching live GitHub profile & contribution telemetry for '{username}'...")
+    data = _post_graphql(GRAPHQL_MAIN_QUERY, {"login": username}, token=token, timeout=timeout)
     user_node = (data.get("data") or {}).get("user")
     if not user_node:
         raise RuntimeError(f"GitHub user '{username}' not found in GraphQL response.")
 
-    weeks = user_node["contributionsCollection"]["contributionCalendar"]["weeks"]
+    cc = user_node["contributionsCollection"]
+    cal = cc["contributionCalendar"]
     days: list[dict] = []
-    for week in weeks:
+    for week in cal["weeks"]:
         for day in week["contributionDays"]:
             days.append(day)
     if not days:
         raise RuntimeError("GitHub GraphQL returned zero contribution days.")
-    return days
+
+    repos_node = user_node.get("repositories") or {}
+    total_repos = int(repos_node.get("totalCount", 0))
+    total_stars = sum(int((r or {}).get("stargazerCount", 0)) for r in (repos_node.get("nodes") or []))
+
+    # Fetch all-time commits across every active year in ONE aliased GraphQL query
+    years = [int(y) for y in (cc.get("contributionYears") or []) if isinstance(y, int) or str(y).isdigit()]
+    all_time_commits = int(cal.get("totalContributions", 0))
+    if years:
+        try:
+            year_fields = []
+            for yr in sorted(set(years)):
+                year_fields.append(
+                    f'y{yr}: contributionsCollection(from: "{yr}-01-01T00:00:00Z", to: "{yr}-12-31T23:59:59Z") '
+                    f'{{ totalCommitContributions restrictedContributionsCount contributionCalendar {{ totalContributions }} }}'
+                )
+            all_time_query = f"query ($login: String!) {{ user(login: $login) {{ {' '.join(year_fields)} }} }}"
+            yt_data = _post_graphql(all_time_query, {"login": username}, token=token, timeout=timeout)
+            yt_user = (yt_data.get("data") or {}).get("user") or {}
+            summed = 0
+            for yr in sorted(set(years)):
+                blk = yt_user.get(f"y{yr}") or {}
+                cal_tot = int((blk.get("contributionCalendar") or {}).get("totalContributions", 0))
+                comm_tot = int(blk.get("totalCommitContributions", 0)) + int(blk.get("restrictedContributionsCount", 0))
+                summed += max(cal_tot, comm_tot)
+            if summed > 0:
+                all_time_commits = max(all_time_commits, summed)
+        except Exception as err:
+            print(f"[WARN] Could not aggregate multi-year commits ({err}); using 1-year total.", file=sys.stderr)
+
+    return {
+        "days": days,
+        "total_repos": total_repos,
+        "total_stars": total_stars,
+        "all_time_commits": all_time_commits,
+        "active_years": len(set(years)) or 1,
+    }
+
+
+def get_contribution_data(username: str = USERNAME, token: str = TOKEN, timeout: int = 20) -> list[dict]:
+    """Backward-compatible wrapper returning calendar days."""
+    return get_github_profile_data(username=username, token=token, timeout=timeout)["days"]
 
 
 def _css_vars_block(palette: dict[str, str], status_key: str) -> str:
@@ -448,7 +644,6 @@ def _css_vars_block(palette: dict[str, str], status_key: str) -> str:
 
 
 def get_radar_svg(remaining_zombies: int, x: int, y: int, width: int, height: int) -> str:
-    """High-detail tactical PPI radar aligned cleanly to (x, y, width=265, height=160)."""
     cx = x + 94
     cy = y + 94
     r_outer = 55
@@ -538,15 +733,6 @@ def get_radar_svg(remaining_zombies: int, x: int, y: int, width: int, height: in
 
 
 def get_live_cam_svg(state: str, x: int, y: int, width: int, height: int) -> str:
-    """
-    6 distinct high-detail tactical LIVE CAM visuals:
-      - standby  : Satellite uplink dish & telemetry waveform
-      - en_route : Armored tactical wheel + suspension + sparks
-      - overrun  : Breach alert hazard bars + horde wave at fractured gate
-      - combat   : Thermal sniper reticle tracking advancing zombie silhouettes
-      - secure   : Fortified outpost blueprint + watchtower pings + lidar scan
-      - overkill : High-altitude UAV drone overwatch + blast shockwave rings
-    """
     vx, vy, vw, vh = x + 10, y + 31, width - 20, height - 41
     cam_labels = {
         "standby":  "CAM-00 // UPLINK",
@@ -579,7 +765,6 @@ def get_live_cam_svg(state: str, x: int, y: int, width: int, height: int) -> str
     """
 
     if state == "standby":
-        # Satellite dish + animated oscilloscope pulse
         dcx, dcy = vx + 68, vy + 66
         inner = f"""
         <clipPath id="live_cam_clip"><rect x="{vx}" y="{vy}" width="{vw}" height="{vh}" rx="4" /></clipPath>
@@ -589,7 +774,6 @@ def get_live_cam_svg(state: str, x: int, y: int, width: int, height: int) -> str
                   fill="none" stroke="var(--accent-cyan)" stroke-width="1.5" opacity="0.8">
                 <animate attributeName="opacity" values="0.45;1;0.45" dur="2.2s" repeatCount="indefinite" />
             </path>
-            <!-- Satellite dish -->
             <path d="M {dcx-22} {dcy-6} Q {dcx} {dcy+16} {dcx+22} {dcy-6}" fill="none" stroke="var(--accent-cyan)" stroke-width="2.2" />
             <line x1="{dcx}" y1="{dcy+5}" x2="{dcx}" y2="{dcy+22}" stroke="var(--panel-stroke)" stroke-width="2.5" />
             <line x1="{dcx-14}" y1="{dcy+22}" x2="{dcx+14}" y2="{dcy+22}" stroke="var(--panel-stroke)" stroke-width="2.2" />
@@ -607,7 +791,6 @@ def get_live_cam_svg(state: str, x: int, y: int, width: int, height: int) -> str
         <rect x="{vx}" y="{vy}" width="{vw}" height="{vh}" fill="none" stroke="var(--panel-stroke)" stroke-width="1" rx="4" />
         """
     elif state == "overrun":
-        # Breach alert: hazard stripe top/bottom, fractured barrier, 3 advancing horde silhouettes
         inner = f"""
         <clipPath id="live_cam_clip"><rect x="{vx}" y="{vy}" width="{vw}" height="{vh}" rx="4" /></clipPath>
         <g clip-path="url(#live_cam_clip)">
@@ -615,17 +798,14 @@ def get_live_cam_svg(state: str, x: int, y: int, width: int, height: int) -> str
             <rect x="{vx}" y="{vy}" width="{vw}" height="{vh}" fill="var(--danger-bg)">
                 <animate attributeName="opacity" values="0.2;0.75;0.2" dur="1.1s" repeatCount="indefinite" />
             </rect>
-            <!-- Hazard warning strips -->
             <line x1="{vx}" y1="{vy+6}" x2="{vx+vw}" y2="{vy+6}" stroke="var(--danger-color)" stroke-width="4" stroke-dasharray="10,8">
                 <animate attributeName="stroke-dashoffset" from="18" to="0" dur="0.5s" repeatCount="indefinite" />
             </line>
             <line x1="{vx}" y1="{vy+vh-6}" x2="{vx+vw}" y2="{vy+vh-6}" stroke="var(--danger-color)" stroke-width="4" stroke-dasharray="10,8">
                 <animate attributeName="stroke-dashoffset" from="0" to="18" dur="0.5s" repeatCount="indefinite" />
             </line>
-            <!-- Fractured perimeter barricade on left -->
             <path d="M {vx+34} {vy+22} L {vx+38} {vy+48} L {vx+28} {vy+62} L {vx+42} {vy+82} L {vx+34} {vy+vh-16}"
                   fill="none" stroke="var(--warning-color)" stroke-width="2.4" />
-            <!-- 3 advancing horde silhouettes -->
             <g>
                 <animateTransform attributeName="transform" type="translate" values="36,0; -14,0; 36,0" dur="2.6s" repeatCount="indefinite" />
                 <circle cx="{vx+135}" cy="{vy+58}" r="7" fill="var(--danger-color)" />
@@ -635,7 +815,6 @@ def get_live_cam_svg(state: str, x: int, y: int, width: int, height: int) -> str
                 <circle cx="{vx+192}" cy="{vy+56}" r="7.5" fill="var(--warning-color)" opacity="0.85" />
                 <path d="M {vx+182} {vy+92} Q {vx+192} {vy+65} {vx+202} {vy+92} Z" fill="var(--danger-dark)" stroke="var(--warning-color)" stroke-width="1" />
             </g>
-            <!-- Alert banner -->
             <rect x="{vx+54}" y="{vy+18}" width="136" height="22" rx="3" fill="var(--panel-color)" stroke="var(--danger-color)" stroke-width="1.3" />
             <text x="{vx+122}" y="{vy+32}" class="text-danger text-micro" text-anchor="middle">! HORDE BREACH !</text>
             {brackets}
@@ -729,16 +908,13 @@ def get_live_cam_svg(state: str, x: int, y: int, width: int, height: int) -> str
         <rect x="{vx}" y="{vy}" width="{vw}" height="{vh}" fill="none" stroke="var(--panel-stroke)" stroke-width="1" rx="4" />
         """
     elif state == "overkill":
-        # High-altitude UAV drone overwatch flying over tactical terrain grid + cleared shockwave rings
         inner = f"""
         <clipPath id="live_cam_clip"><rect x="{vx}" y="{vy}" width="{vw}" height="{vh}" rx="4" /></clipPath>
         <g clip-path="url(#live_cam_clip)">
             <rect x="{vx}" y="{vy}" width="{vw}" height="{vh}" fill="var(--cam-secure-bg)" />
-            <!-- Perspective tactical terrain grid -->
             <path d="M {vx} {vy+26} L {vx+vw} {vy+26} M {vx} {vy+54} L {vx+vw} {vy+54} M {vx} {vy+82} L {vx+vw} {vy+82} M {vx} {vy+106} L {vx+vw} {vy+106}
                      M {vx+42} {vy} L {vx+24} {vy+vh} M {vx+88} {vy} L {vx+80} {vy+vh} M {vx+134} {vy} L {vx+142} {vy+vh} M {vx+180} {vy} L {vx+198} {vy+vh} M {vx+222} {vy} L {vx+240} {vy+vh}"
                   stroke="var(--grid-stroke)" stroke-width="0.85" />
-            <!-- Neutralized sector impact shockwave pings -->
             <g>
                 <circle cx="{vx+54}" cy="{vy+78}" r="4" fill="none" stroke="var(--accent-cyan)" stroke-width="1.2">
                     <animate attributeName="r" values="4;22" dur="2.4s" repeatCount="indefinite" />
@@ -753,19 +929,15 @@ def get_live_cam_svg(state: str, x: int, y: int, width: int, height: int) -> str
                 </circle>
                 <path d="M {vx+186} {vy+48} L {vx+194} {vy+56} M {vx+194} {vy+48} L {vx+186} {vy+56}" stroke="var(--primary-text)" stroke-width="1.4" />
             </g>
-            <!-- Sweeping UAV Tactical Drone silhouette -->
             <g>
                 <animateTransform attributeName="transform" type="translate" values="-28,12; 14,-8; 56,8; 14,-4; -28,12" dur="6.5s" repeatCount="indefinite" />
-                <!-- Sensor cone beneath drone -->
                 <polygon points="{vx+115},{vy+42} {vx+88},{vy+96} {vx+142},{vy+96}" fill="var(--cyan-bg)" opacity="0.65" />
-                <!-- Drone wings & fuselage -->
                 <path d="M {vx+115} {vy+26} L {vx+120} {vy+38} L {vx+146} {vy+43} L {vx+146} {vy+47} L {vx+119} {vy+46} L {vx+117} {vy+56} L {vx+124} {vy+60} L {vx+115} {vy+58} L {vx+106} {vy+60} L {vx+113} {vy+56} L {vx+111} {vy+46} L {vx+84} {vy+47} L {vx+84} {vy+43} L {vx+110} {vy+38} Z"
                       fill="var(--accent-cyan)" stroke="var(--panel-dark)" stroke-width="0.9" />
                 <circle cx="{vx+115}" cy="{vy+42}" r="2.2" fill="var(--primary-text)">
                     <animate attributeName="opacity" values="1;0.2;1" dur="0.7s" repeatCount="indefinite" />
                 </circle>
             </g>
-            <!-- Air Superiority HUD Badge -->
             <rect x="{vx+10}" y="{vy+10}" width="114" height="22" rx="3" fill="var(--cyan-bg)" stroke="var(--accent-cyan)" stroke-width="1.1" />
             <text x="{vx+67}" y="{vy+24}" class="text-cyan text-tiny" text-anchor="middle">UAV OVERWATCH // MAX</text>
             <rect x="{vx+vw-106}" y="{vy+vh-28}" width="96" height="18" rx="2" fill="var(--secure-bg)" stroke="var(--secure-color)" stroke-width="1" />
@@ -775,7 +947,6 @@ def get_live_cam_svg(state: str, x: int, y: int, width: int, height: int) -> str
         <rect x="{vx}" y="{vy}" width="{vw}" height="{vh}" fill="none" stroke="var(--accent-cyan)" stroke-width="1" rx="4" />
         """
     else:
-        # secure: fortified outpost blueprint + watchtowers + lidar sweep
         inner = f"""
         <clipPath id="live_cam_clip"><rect x="{vx}" y="{vy}" width="{vw}" height="{vh}" rx="4" /></clipPath>
         <g clip-path="url(#live_cam_clip)">
@@ -815,6 +986,217 @@ def get_live_cam_svg(state: str, x: int, y: int, width: int, height: int) -> str
     return header + inner
 
 
+def get_command_telemetry_svg(stats: dict, y_top: int = 736) -> str:
+    """
+    Bottom extended animated telemetry deck (exact x=25..955, y=y_top..y_top+216):
+      - Left panel  (x=25..479, w=454, h=216): Animated Monthly Commit Bar Chart + Glowing Avg Line + Sweep Scanner
+      - Right panel (x=493..955, w=462, h=216): 3 Animated Radial Orbital Gauges (Monthly Avg, Total GitHub Commits, Total Repos)
+                                                + Survival Rate, Best Streak, and Stars telemetry bar.
+    """
+    month_days = stats["month_days"]
+    month_label = html.escape(stats["month_label"])
+    month_avg = stats["month_avg"]
+    month_total = stats["month_total"]
+    month_peak = stats["month_peak"]
+    all_time_commits = stats["all_time_commits"]
+    total_repos = stats["total_repos"]
+    total_stars = stats["total_stars"]
+    best_streak = stats["best_streak"]
+    win_rate = stats["win_rate"]
+
+    # --- SECTION HEADER ---
+    header = (
+        f'<text x="25" y="{y_top - 10}" class="text-neon text-medal">COMMAND TELEMETRY [LIVE GITHUB ANALYTICS]</text>\n'
+        f'<text x="955" y="{y_top - 10}" class="text-cyan text-medal" text-anchor="end">'
+        f'{month_label} &#8226; AVG {month_avg:.2f} COMMITS/DAY</text>\n'
+    )
+
+    # --- LEFT PANEL: ANIMATED MONTHLY COMMIT BAR CHART ---
+    lx, ly, lw, lh = 25, y_top, 454, 216
+    cx0, cy0, cw, ch = lx + 34, ly + 46, lw - 50, 128
+    max_val = max(4, month_peak, int(math.ceil(month_avg * 1.4)))
+
+    # Horizontal gridlines + Y labels
+    grid_lines = []
+    for step in range(4):
+        frac = step / 3.0
+        gy = cy0 + ch - (frac * ch)
+        val = int(round(frac * max_val))
+        grid_lines.append(
+            f'<line x1="{cx0}" y1="{gy:.1f}" x2="{cx0 + cw}" y2="{gy:.1f}" stroke="var(--grid-stroke)" stroke-width="0.8" stroke-dasharray="3,3" />'
+            f'<text x="{cx0 - 6}" y="{gy + 3:.1f}" class="text-dim text-tiny" text-anchor="end">{val}</text>'
+        )
+
+    # Animated bars for each elapsed day of the current month
+    n_bars = max(1, len(month_days))
+    slot_w = cw / float(n_bars)
+    bar_w = max(4.0, min(14.0, slot_w * 0.68))
+    bars_svg = []
+    x_labels = []
+    for idx, d in enumerate(month_days):
+        cnt = int(d["contributionCount"])
+        bx = cx0 + idx * slot_w + (slot_w - bar_w) / 2.0
+        target_h = max(2.0, (cnt / float(max_val)) * ch) if cnt > 0 else 2.0
+        by = cy0 + ch - target_h
+        is_above = cnt >= month_avg and cnt > 0
+        bar_col = "var(--primary-text)" if is_above else ("var(--accent-cyan)" if cnt > 0 else "var(--bar-empty)")
+        delay = f"{min(1.5, idx * 0.045):.2f}s"
+        bars_svg.append(
+            f'<rect x="{bx:.1f}" y="{by:.1f}" width="{bar_w:.1f}" height="{target_h:.1f}" rx="1.5" fill="{bar_col}" opacity="0.92">'
+            f'<animate attributeName="height" from="2" to="{target_h:.1f}" dur="0.75s" begin="{delay}" fill="freeze" />'
+            f'<animate attributeName="y" from="{cy0 + ch - 2:.1f}" to="{by:.1f}" dur="0.75s" begin="{delay}" fill="freeze" />'
+            f'</rect>'
+        )
+        # X-axis day ticks (first, every 5th, last)
+        day_num = d["date"][-2:]
+        if idx == 0 or idx == n_bars - 1 or (int(day_num) % 5 == 0):
+            x_labels.append(
+                f'<text x="{bx + bar_w / 2:.1f}" y="{cy0 + ch + 14}" class="text-dim text-tiny" text-anchor="middle">{day_num}</text>'
+            )
+
+    # Animated glowing horizontal AVERAGE line
+    avg_y = cy0 + ch - min(ch, (month_avg / float(max_val)) * ch)
+    avg_line_svg = f"""
+        <line x1="{cx0}" y1="{avg_y:.1f}" x2="{cx0 + cw}" y2="{avg_y:.1f}" stroke="var(--accent-amber)" stroke-width="1.4" stroke-dasharray="5,3">
+            <animate attributeName="stroke-dashoffset" from="16" to="0" dur="1.6s" repeatCount="indefinite" />
+        </line>
+        <circle cx="{cx0 + cw}" cy="{avg_y:.1f}" r="3.2" fill="var(--accent-amber)">
+            <animate attributeName="opacity" values="1;0.3;1" dur="1.4s" repeatCount="indefinite" />
+        </circle>
+        <rect x="{cx0 + cw - 76}" y="{max(cy0 + 2, avg_y - 17):.1f}" width="74" height="14" rx="2" fill="var(--panel-color)" stroke="var(--accent-amber)" stroke-width="0.9" />
+        <text x="{cx0 + cw - 39}" y="{max(cy0 + 12, avg_y - 7):.1f}" class="text-amber text-tiny" text-anchor="middle">AVG {month_avg:.1f}/DAY</text>
+    """
+
+    # Subtle animated telemetry scanline sweeping horizontally over the chart
+    scan_svg = f"""
+        <clipPath id="month_chart_clip"><rect x="{cx0}" y="{cy0}" width="{cw}" height="{ch}" /></clipPath>
+        <g clip-path="url(#month_chart_clip)">
+            <rect x="{cx0 - 28}" y="{cy0}" width="28" height="{ch}" fill="url(#lidarBeamGrad)" opacity="0.45">
+                <animate attributeName="x" values="{cx0 - 28};{cx0 + cw + 12};{cx0 - 28}" dur="5.8s" repeatCount="indefinite" />
+            </rect>
+        </g>
+    """
+
+    left_panel = f"""
+    <rect x="{lx}" y="{ly}" width="{lw}" height="{lh}" class="intel-panel" />
+    <text x="{lx + 14}" y="{ly + 21}" class="text-neon text-micro">MONTHLY COMMIT TELEMETRY ({month_label})</text>
+    <text x="{lx + lw - 14}" y="{ly + 21}" class="text-dim text-tiny" text-anchor="end">SUM: {month_total} &#8226; PEAK: {month_peak}</text>
+    <line x1="{lx + 12}" y1="{ly + 29}" x2="{lx + lw - 12}" y2="{ly + 29}" stroke="var(--panel-stroke)" stroke-width="0.8" />
+    {''.join(grid_lines)}
+    {''.join(bars_svg)}
+    {scan_svg}
+    {avg_line_svg}
+    <line x1="{cx0}" y1="{cy0 + ch}" x2="{cx0 + cw}" y2="{cy0 + ch}" stroke="var(--panel-stroke)" stroke-width="1" />
+    {''.join(x_labels)}
+    <text x="{lx + 14}" y="{ly + lh - 10}" class="text-dim text-tiny">DAYS ELAPSED: {n_bars} &#8226; GREEN = ABOVE AVG &#8226; CYAN = ACTIVE</text>
+    """
+
+    # --- RIGHT PANEL: 3 ANIMATED RADIAL ORBITAL GAUGES + GLOBAL KPI STRIP ---
+    rx, ry, rw, rh = 493, y_top, 462, 216
+    r_g = 36
+    circ = 2.0 * math.pi * r_g
+
+    # Normalized fill ratios for visual gauge arcs (always clearly visible between 18% and 95%)
+    avg_ratio = min(0.95, max(0.18, month_avg / 5.0))
+    commit_ratio = min(0.96, max(0.22, math.log10(max(10, all_time_commits)) / 4.0))
+    repo_ratio = min(0.95, max(0.18, total_repos / 40.0))
+
+    gauges = [
+        {
+            "cx": rx + 82,
+            "cy": ry + 92,
+            "ratio": avg_ratio,
+            "color": "var(--accent-amber)",
+            "text_cls": "text-amber",
+            "val": f"{month_avg:.1f}",
+            "unit": "/DAY",
+            "title": "MONTH AVG",
+            "sub": f"{month_total} THIS MO",
+            "dur": "3.6s",
+        },
+        {
+            "cx": rx + 231,
+            "cy": ry + 92,
+            "ratio": commit_ratio,
+            "color": "var(--primary-text)",
+            "text_cls": "text-neon",
+            "val": _format_compact(all_time_commits),
+            "unit": "ALL-TIME",
+            "title": "TOTAL COMMITS",
+            "sub": f"{stats['active_years']}Y ARCHIVE",
+            "dur": "4.2s",
+        },
+        {
+            "cx": rx + 380,
+            "cy": ry + 92,
+            "ratio": repo_ratio,
+            "color": "var(--accent-cyan)",
+            "text_cls": "text-cyan",
+            "val": str(total_repos),
+            "unit": "REPOS",
+            "title": "TOTAL REPOS",
+            "sub": f"{total_stars} STARS",
+            "dur": "4.8s",
+        },
+    ]
+
+    gauges_svg = []
+    for g in gauges:
+        gcx, gcy = g["cx"], g["cy"]
+        target_off = circ * (1.0 - g["ratio"])
+        gauges_svg.append(f"""
+        <g>
+            <!-- Outer rotating dashed tactical ring -->
+            <circle cx="{gcx}" cy="{gcy}" r="{r_g + 7}" fill="none" stroke="{g['color']}" stroke-width="0.9" stroke-dasharray="4,5" opacity="0.45">
+                <animateTransform attributeName="transform" type="rotate" from="0 {gcx} {gcy}" to="360 {gcx} {gcy}" dur="18s" repeatCount="indefinite" />
+            </circle>
+            <!-- Gauge track -->
+            <circle cx="{gcx}" cy="{gcy}" r="{r_g}" fill="var(--panel-dark)" stroke="var(--gauge-track)" stroke-width="6.5" />
+            <!-- Animated progress arc -->
+            <circle cx="{gcx}" cy="{gcy}" r="{r_g}" fill="none" stroke="{g['color']}" stroke-width="6.5" stroke-linecap="round"
+                    stroke-dasharray="{circ:.1f}" stroke-dashoffset="{target_off:.1f}"
+                    transform="rotate(-90 {gcx} {gcy})">
+                <animate attributeName="stroke-dashoffset" from="{circ:.1f}" to="{target_off:.1f}" dur="1.15s" fill="freeze" />
+            </circle>
+            <!-- Center readout -->
+            <text x="{gcx}" y="{gcy + 2}" class="{g['text_cls']} text-gauge" text-anchor="middle">{html.escape(g['val'])}</text>
+            <text x="{gcx}" y="{gcy + 14}" class="text-dim text-tiny" text-anchor="middle">{html.escape(g['unit'])}</text>
+            <!-- Label below gauge -->
+            <text x="{gcx}" y="{gcy + r_g + 21}" class="{g['text_cls']} text-micro" text-anchor="middle">{html.escape(g['title'])}</text>
+            <text x="{gcx}" y="{gcy + r_g + 33}" class="text-dim text-tiny" text-anchor="middle">{html.escape(g['sub'])}</text>
+        </g>
+        """)
+
+    # Bottom 3 compact tactical KPI mini-badges inside Right Panel
+    kpis = [
+        ("BEST STREAK", f"{best_streak} DAYS", "text-neon"),
+        ("DEFENSE WIN RATE", f"{win_rate:.1f}%", "text-cyan"),
+        ("TOTAL STARS", f"{total_stars} &#9733;", "text-amber"),
+    ]
+    kpi_svg = []
+    kw = 140
+    kgap = 9
+    for idx, (k_lbl, k_val, k_cls) in enumerate(kpis):
+        kx = rx + 12 + idx * (kw + kgap)
+        ky = ry + 174
+        kpi_svg.append(
+            f'<rect x="{kx}" y="{ky}" width="{kw}" height="30" rx="3" fill="var(--panel-dark)" stroke="var(--panel-stroke)" stroke-width="0.9" />'
+            f'<text x="{kx + 8}" y="{ky + 12}" class="text-dim text-tiny">{k_lbl}</text>'
+            f'<text x="{kx + 8}" y="{ky + 25}" class="{k_cls} text-micro">{k_val}</text>'
+        )
+
+    right_panel = f"""
+    <rect x="{rx}" y="{ry}" width="{rw}" height="{rh}" class="intel-panel" />
+    <text x="{rx + 14}" y="{ry + 21}" class="text-neon text-micro">GLOBAL GITHUB COMMAND METRICS</text>
+    <text x="{rx + rw - 14}" y="{ry + 21}" class="text-dim text-tiny" text-anchor="end">LIVE SYNC</text>
+    <line x1="{rx + 12}" y1="{ry + 29}" x2="{rx + rw - 12}" y2="{ry + 29}" stroke="var(--panel-stroke)" stroke-width="0.8" />
+    {''.join(gauges_svg)}
+    {''.join(kpi_svg)}
+    """
+
+    return header + left_panel + right_panel
+
+
 def build_pipboy_svg(
     days: list[dict],
     level: int,
@@ -830,13 +1212,13 @@ def build_pipboy_svg(
     mode: str = "auto",
     username: str = USERNAME,
     difficulty: str = DIFFICULTY,
+    telemetry: dict | None = None,
 ) -> str:
     """
-    Build responsive, pixel-aligned Classic Zombie Survival SVG (x=25..955 across every section).
-    mode: 'auto' (CSS prefers-color-scheme), 'dark', or 'light'.
+    Build extended responsive, pixel-aligned Classic Zombie Survival SVG (980x978, x=25..955 across every section).
     """
     svg_width = 980
-    svg_height = 740
+    svg_height = 978
 
     day_map = {d["date"]: d["contributionCount"] for d in days}
     today_commits = day_map.get(today_str, 0)
@@ -889,10 +1271,12 @@ def build_pipboy_svg(
         .scanline {{ stroke: var(--scanline); stroke-width: 1; }}
         .text-neon {{ fill: var(--primary-text); font-family: 'Courier New', Courier, monospace; font-weight: bold; }}
         .text-cyan {{ fill: var(--accent-cyan); font-family: 'Courier New', Courier, monospace; font-weight: bold; }}
+        .text-amber {{ fill: var(--accent-amber); font-family: 'Courier New', Courier, monospace; font-weight: bold; }}
         .text-dim {{ fill: var(--dim-text); font-family: 'Courier New', Courier, monospace; font-weight: bold; }}
         .text-danger {{ fill: var(--danger-color); font-family: 'Courier New', Courier, monospace; font-weight: bold; }}
         .text-warning {{ fill: var(--warning-color); font-family: 'Courier New', Courier, monospace; font-weight: bold; }}
         .text-title {{ font-size: 22px; }}
+        .text-gauge {{ font-size: 16px; }}
         .text-info {{ font-size: 13.5px; }}
         .text-medal {{ font-size: 12px; }}
         .text-micro {{ font-size: 10.5px; }}
@@ -949,9 +1333,9 @@ def build_pipboy_svg(
     for y in range(0, svg_height, 4):
         svg_content += f'<line x1="0" y1="{y}" x2="{svg_width}" y2="{y}" class="scanline" />\n'
 
-    # --- HEADER (exact x=25..955 alignment) ---
+    # --- HEADER ---
     svg_content += f'<text x="25" y="39" class="text-neon text-title">{safe_user} SURVIVAL SYSTEM</text>\n'
-    svg_content += f'<rect x="815" y="21" width="140" height="22" rx="3" fill="var(--secure-bg)" stroke="var(--panel-stroke)" stroke-width="1" />\n'
+    svg_content += '<rect x="815" y="21" width="140" height="22" rx="3" fill="var(--secure-bg)" stroke="var(--panel-stroke)" stroke-width="1" />\n'
     svg_content += f'<text x="885" y="35" class="text-neon text-micro" text-anchor="middle">MODE: {safe_diff}</text>\n'
 
     svg_content += f'<text x="25" y="70" class="text-neon text-info">SURVIVAL DAY : {survival_day}</text>\n'
@@ -962,22 +1346,21 @@ def build_pipboy_svg(
     display_zombies = 0 if today_str < first_active_date else today_zombies
     display_commits = 0 if today_str < first_active_date else today_commits
 
-    # --- TODAY INTEL BAR (exact x=25..955, y=112..144) ---
+    # --- TODAY INTEL BAR ---
     svg_content += '<rect x="25" y="112" width="930" height="32" class="intel-panel" />\n'
     svg_content += (
         f'<text x="37" y="132" class="text-neon text-info">'
         f'TODAY INTEL | INCOMING ZOMBIES: {display_zombies} | ELIMINATED: {display_commits}</text>\n'
     )
-    svg_content += (
-        f'<text x="943" y="132" class="text-status" text-anchor="end">STATUS: {safe_status}</text>\n'
-    )
+    svg_content += f'<text x="943" y="132" class="text-status" text-anchor="end">STATUS: {safe_status}</text>\n'
 
-    # --- MAIN TACTICAL GRID (exact y=158..490, x=25..669) ---
+    # --- MAIN TACTICAL GRID ---
     cell_pitch, cell_draw = 24, 19
     start_x, start_y = 25, 158
     ticker_logs = [
         _deterministic_choice(current_msgs, f"lead:{today_str}:{cam_state}"),
-        _deterministic_choice(MSG_GENERIC, f"generic:{today_str}"),
+        _deterministic_choice(MSG_GENERIC, f"generic1:{today_str}"),
+        _deterministic_choice(MSG_GENERIC, f"generic2:{today_str}"),
     ]
 
     for i in range(378):
@@ -1042,12 +1425,12 @@ def build_pipboy_svg(
         else:
             svg_content += f'<rect x="{x:.1f}" y="{y:.1f}" width="{cell_draw}" height="{cell_draw}" class="cell fog-of-war" />\n'
 
-    # --- RIGHT TACTICAL PANELS (exact top y=158, bottom y=490 matching grid!) ---
+    # --- RIGHT TACTICAL PANELS ---
     panel_x, panel_width, panel_height = 690, 265, 160
     svg_content += get_live_cam_svg(cam_state, panel_x, 158, panel_width, panel_height)
     svg_content += get_radar_svg(remaining_zombies, panel_x, 330, panel_width, panel_height)
 
-    # --- RANK PROGRESSION (4 cards x 222px + 3 gaps x 14px = exact 930px: x=25..955!) ---
+    # --- RANK PROGRESSION (exact x=25..955) ---
     active_idx = rank_info["active_idx"]
     start_idx = max(0, min(active_idx, len(ORDERED_RANKS) - 4))
     next_summary = (
@@ -1071,61 +1454,38 @@ def build_pipboy_svg(
         is_unlocked = (level >= req)
 
         if is_active:
-            box_cls = "box-medal-active"
-            txt_cls = "text-neon"
-            emb_col = "var(--primary-text)"
+            box_cls, txt_cls, emb_col, sub_cls = "box-medal-active", "text-neon", "var(--primary-text)", "text-neon"
             badge = f"ACTIVE &#8226; TIER {r_tier}"
-            sub_cls = "text-neon"
         elif is_unlocked:
-            box_cls = "box-medal-earned"
-            txt_cls = "text-neon"
-            emb_col = "var(--primary-text)"
+            box_cls, txt_cls, emb_col, sub_cls = "box-medal-earned", "text-neon", "var(--primary-text)", "text-dim"
             badge = f"UNLOCKED &#8226; LVL {req}"
-            sub_cls = "text-dim"
         elif is_next:
-            box_cls = "box-medal-next"
-            txt_cls = "text-cyan"
-            emb_col = "var(--accent-cyan)"
+            box_cls, txt_cls, emb_col, sub_cls = "box-medal-next", "text-cyan", "var(--accent-cyan)", "text-cyan"
             badge = f"NEXT &#8226; LVL {req}"
-            sub_cls = "text-cyan"
         else:
-            box_cls = "box-medal-locked"
-            txt_cls = "text-dim"
-            emb_col = "var(--dim-text)"
+            box_cls, txt_cls, emb_col, sub_cls = "box-medal-locked", "text-dim", "var(--dim-text)", "text-dim"
             badge = f"LOCKED &#8226; LVL {req}"
-            sub_cls = "text-dim"
 
         svg_content += f'<rect x="{m_x}" y="{medal_y}" width="{card_w}" height="{card_h}" rx="4" ry="4" class="{box_cls}" />\n'
         svg_content += _render_rank_emblem(r_emb, m_x + 22, medal_y + 24, emb_col) + "\n"
         svg_content += f'<text x="{m_x + 42}" y="{medal_y + 21}" class="{txt_cls} text-medal">{html.escape(r_name)}</text>\n'
         svg_content += f'<text x="{m_x + 42}" y="{medal_y + 37}" class="{sub_cls} text-tiny">{badge}</text>\n'
 
-        # Mini progress bar inside the active/next cards (full for active/unlocked, live % for next!)
-        bar_mx = m_x + 12
-        bar_my = medal_y + 49
-        bar_mw = card_w - 24
+        bar_mx, bar_my, bar_mw = m_x + 12, medal_y + 49, card_w - 24
         if is_active or is_unlocked:
-            fill_w = bar_mw
-            fill_col = "var(--primary-text)"
+            fill_w, fill_col = bar_mw, "var(--primary-text)"
         elif is_next:
-            fill_w = max(6, int(round(bar_mw * rank_info["progress_pct"])))
-            fill_col = "var(--accent-cyan)"
+            fill_w, fill_col = max(6, int(round(bar_mw * rank_info["progress_pct"]))), "var(--accent-cyan)"
         else:
-            fill_w = 0
-            fill_col = "var(--dim-text)"
+            fill_w, fill_col = 0, "var(--dim-text)"
 
         svg_content += f'<rect x="{bar_mx}" y="{bar_my}" width="{bar_mw}" height="5" rx="2" fill="var(--bar-empty)" />\n'
         if fill_w > 0:
             svg_content += f'<rect x="{bar_mx}" y="{bar_my}" width="{fill_w}" height="5" rx="2" fill="{fill_col}" />\n'
 
-    # --- SYSTEM UPGRADE PROGRESS (exact x=25..955, width=930!) ---
+    # --- SYSTEM UPGRADE PROGRESS ---
     xp_bar_y = 610
-    total_blocks = 77
-    block_width = 10
-    block_gap = 2
-    bar_x = 25
-    bar_width = 930  # 4px left + (77*10 + 76*2 = 922) + 4px right = exact 930px!
-
+    total_blocks, block_width, block_gap, bar_x, bar_width = 77, 10, 2, 25, 930
     svg_content += f'<text x="25" y="{xp_bar_y + 10}" class="text-neon text-info">SYSTEM UPGRADE PROGRESS</text>\n'
     svg_content += f'<text x="955" y="{xp_bar_y + 10}" class="text-neon text-info" text-anchor="end">{xp_current} / {xp_needed} XP TO LVL {level + 1}</text>\n'
     svg_content += f'<rect x="{bar_x}" y="{xp_bar_y + 18}" width="{bar_width}" height="22" rx="3" fill="var(--bar-empty)" stroke="var(--panel-stroke)" stroke-width="1.4" />\n'
@@ -1142,13 +1502,14 @@ def build_pipboy_svg(
             else:
                 svg_content += f'<rect x="{b_x}" y="{b_y}" width="{block_width}" height="14" rx="1" fill="var(--bar-fill)" />\n'
 
-    # --- RADIO LOG TICKER BAR (exact x=25..955, y=670..704) ---
-    ticker_logs = ticker_logs[-15:]
+    # --- RADIO LOG TICKER BAR ---
+    ticker_logs = ticker_logs[-24:]
     ticker_logs.append(_deterministic_choice(current_msgs, f"tail:{today_str}:{cam_state}"))
+    ticker_logs.append(_deterministic_choice(MSG_GENERIC, f"generic3:{today_str}"))
     ticker_text = html.escape(" /// ".join(ticker_logs) + " ///")
     text_width_px = len(ticker_text) * 8
     to_x_coord = -text_width_px
-    animation_duration = max(30, int(len(ticker_text) * 0.05))
+    animation_duration = max(36, int(len(ticker_text) * 0.048))
 
     svg_content += f"""
         <rect x="25" y="670" width="930" height="32" class="intel-panel" />
@@ -1163,10 +1524,74 @@ def build_pipboy_svg(
                 {ticker_text}
             </text>
         </g>
+    """
+
+    # --- EXTENDED BOTTOM COMMAND TELEMETRY DECK ---
+    if telemetry is None:
+        telemetry = compute_telemetry_summary(days, today_str, survived, invaded, total_commits)
+    svg_content += get_command_telemetry_svg(telemetry, y_top=736)
+
+    svg_content += """
     </g>
     </svg>
     """
     return svg_content
+
+
+def compute_telemetry_summary(
+    days: list[dict],
+    today_str: str,
+    total_survived: int,
+    total_invaded: int,
+    fallback_total_commits: int,
+    *,
+    all_time_commits: int | None = None,
+    total_repos: int = 0,
+    total_stars: int = 0,
+    active_years: int = 1,
+) -> dict:
+    month_prefix = today_str[:7]  # YYYY-MM
+    month_days = [d for d in days if d["date"].startswith(month_prefix) and d["date"] <= today_str]
+    if not month_days:
+        month_days = [{"date": today_str, "contributionCount": 0}]
+
+    month_total = sum(int(d["contributionCount"]) for d in month_days)
+    month_avg = month_total / float(max(1, len(month_days)))
+    month_peak = max((int(d["contributionCount"]) for d in month_days), default=0)
+
+    try:
+        month_label = datetime.strptime(month_prefix + "-01", "%Y-%m-%d").strftime("%b %Y").upper()
+    except ValueError:
+        month_label = month_prefix
+
+    best_streak = 0
+    cur_streak = 0
+    for d in days:
+        if d["date"] > today_str:
+            break
+        if int(d["contributionCount"]) > 0:
+            cur_streak += 1
+            if cur_streak > best_streak:
+                best_streak = cur_streak
+        else:
+            cur_streak = 0
+
+    decided = total_survived + total_invaded
+    win_rate = (total_survived / float(decided) * 100.0) if decided > 0 else 100.0
+
+    return {
+        "month_days": month_days,
+        "month_label": month_label,
+        "month_total": month_total,
+        "month_avg": month_avg,
+        "month_peak": month_peak,
+        "all_time_commits": max(fallback_total_commits, int(all_time_commits or 0)),
+        "total_repos": int(total_repos),
+        "total_stars": int(total_stars),
+        "active_years": max(1, int(active_years)),
+        "best_streak": best_streak,
+        "win_rate": win_rate,
+    }
 
 
 def compute_survival_stats(
@@ -1175,6 +1600,10 @@ def compute_survival_stats(
     difficulty: str = DIFFICULTY,
     tz_name: str = TIMEZONE_NAME,
     start_date_override: str = START_DATE_OVERRIDE,
+    all_time_commits: int | None = None,
+    total_repos: int = 0,
+    total_stars: int = 0,
+    active_years: int = 1,
 ) -> dict:
     today_str = resolve_today_str(days, tz_name=tz_name)
 
@@ -1222,6 +1651,17 @@ def compute_survival_stats(
             total_invaded += 1
 
     level, xp_current, xp_needed = calculate_level_info(total_commits)
+    telemetry = compute_telemetry_summary(
+        days,
+        today_str,
+        total_survived,
+        total_invaded,
+        total_commits,
+        all_time_commits=all_time_commits,
+        total_repos=total_repos,
+        total_stars=total_stars,
+        active_years=active_years,
+    )
     return {
         "today_str": today_str,
         "first_active_date": first_active_date,
@@ -1232,6 +1672,7 @@ def compute_survival_stats(
         "level": level,
         "xp_current": xp_current,
         "xp_needed": xp_needed,
+        "telemetry": telemetry,
     }
 
 
@@ -1243,12 +1684,20 @@ def simulate_zombie_survival(
     start_date_override: str = START_DATE_OVERRIDE,
     output_path: str = OUTPUT_PATH,
     username: str = USERNAME,
+    all_time_commits: int | None = None,
+    total_repos: int = 0,
+    total_stars: int = 0,
+    active_years: int = 1,
 ) -> list[Path]:
     stats = compute_survival_stats(
         days,
         difficulty=difficulty,
         tz_name=tz_name,
         start_date_override=start_date_override,
+        all_time_commits=all_time_commits,
+        total_repos=total_repos,
+        total_stars=total_stars,
+        active_years=active_years,
     )
 
     out_main = Path(output_path)
@@ -1275,18 +1724,29 @@ def simulate_zombie_survival(
             mode=mode,
             username=username,
             difficulty=difficulty,
+            telemetry=stats["telemetry"],
         )
         target.write_text(svg, encoding="utf-8")
         written.append(target)
-        print(f"[SUCCESS] Generated '{target}' (classic/{mode}, lvl={stats['level']}, xp={stats['total_commits']})")
+        t_sum = stats["telemetry"]
+        print(
+            f"[SUCCESS] Generated '{target}' (classic/{mode}, lvl={stats['level']}, "
+            f"month_avg={t_sum['month_avg']:.2f}, all_time={t_sum['all_time_commits']}, repos={t_sum['total_repos']})"
+        )
 
     return written
 
 
 def main() -> int:
     try:
-        real_github_data = get_contribution_data()
-        simulate_zombie_survival(real_github_data)
+        profile = get_github_profile_data()
+        simulate_zombie_survival(
+            profile["days"],
+            all_time_commits=profile["all_time_commits"],
+            total_repos=profile["total_repos"],
+            total_stars=profile["total_stars"],
+            active_years=profile["active_years"],
+        )
         return 0
     except Exception as err:
         print(f"[ERROR] {err}", file=sys.stderr)

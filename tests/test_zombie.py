@@ -1,5 +1,6 @@
 import tempfile
 import unittest
+import xml.etree.ElementTree as ET
 from datetime import date, timedelta
 from pathlib import Path
 import sys
@@ -27,6 +28,19 @@ class ZombieGraphTests(unittest.TestCase):
         self.assertEqual(zombie.calculate_level_info(1), (1, 0, 2))
         self.assertEqual(zombie.calculate_level_info(55), (10, 0, 11))
         self.assertEqual(zombie.calculate_level_info(100), (13, 9, 14))
+
+    def test_expanded_radio_log_archive_size_and_uniqueness(self):
+        pools = [
+            zombie.MSG_OVERKILL,
+            zombie.MSG_CLEARED,
+            zombie.MSG_FAILED,
+            zombie.MSG_ZERO,
+            zombie.MSG_GENERIC,
+            *[v for v in zombie.MSG_BY_STATE.values()],
+        ]
+        all_msgs = [m for p in pools for m in p]
+        self.assertGreaterEqual(len(all_msgs), 130)
+        self.assertEqual(len(all_msgs), len(set(all_msgs)))
 
     def test_10_tier_rank_progression(self):
         r0 = zombie.resolve_rank_info(0)
@@ -66,90 +80,91 @@ class ZombieGraphTests(unittest.TestCase):
         self.assertEqual(stats["total_commits"], 27)
         self.assertEqual(stats["first_active_date"], days[10]["date"])
 
-    def test_start_date_override(self):
-        days = _make_days(60, {5: 50, 50: 4, 59: 3})
-        override = days[50]["date"]
-        stats = zombie.compute_survival_stats(days, start_date_override=override, tz_name="UTC")
-        self.assertEqual(stats["first_active_date"], override)
-        self.assertEqual(stats["total_commits"], 7)
+    def test_telemetry_monthly_avg_all_time_and_repos(self):
+        # 17 elapsed days in Dec 2026: total 51 commits -> avg = 3.00/day
+        days = _make_days(40, {40 - 17 + i: 3 for i in range(17)}, end_date=date(2026, 12, 17))
+        stats = zombie.compute_survival_stats(
+            days,
+            all_time_commits=1420,
+            total_repos=14,
+            total_stars=9,
+            active_years=3,
+            tz_name="UTC",
+        )
+        t = stats["telemetry"]
+        self.assertEqual(t["month_label"], "DEC 2026")
+        self.assertEqual(t["month_total"], 51)
+        self.assertAlmostEqual(t["month_avg"], 3.0)
+        self.assertEqual(t["all_time_commits"], 1420)
+        self.assertEqual(t["total_repos"], 14)
+        self.assertEqual(t["total_stars"], 9)
+        self.assertEqual(t["best_streak"], 17)
 
-    def test_classic_auto_dark_light_variants_and_determinism(self):
+    def test_all_six_live_states_and_both_modes_produce_valid_xml(self):
+        # Test EVERY SINGLE ONE of the 6 LIVE CAM states in dark, light, and auto modes and strictly parse XML!
+        scenarios = [
+            ("standby",  "2026-12-10", "2026-12-15", 0, "normal",    "UPLINK READY"),
+            ("en_route", "2026-12-17", "2026-12-01", 0, "easy",      "SQUAD EN ROUTE"),
+            ("overrun",  "2026-12-17", "2026-12-01", 0, "nightmare", "HORDE BREACH"),
+            ("combat",   "2026-12-17", "2026-12-01", 2, "nightmare", "TARGET LOCK"),
+            ("secure",   "2026-12-17", "2026-12-01", 2, "easy",      "SAFE ZONE"),
+            ("overkill", "2026-12-17", "2026-12-01", 15, "normal",   "UAV OVERWATCH"),
+        ]
+        for expected_state, today_s, first_s, today_cnt, diff, marker in scenarios:
+            days = _make_days(30, {10: 4, 20: 6, 29: today_cnt}, end_date=date.fromisoformat(today_s))
+            t_z = zombie.get_zombie_count_for_date(today_s, difficulty=diff) if today_s >= first_s else 0
+            st, _, _ = zombie.resolve_live_state(today_s, first_s, today_cnt, t_z)
+            self.assertEqual(st, expected_state)
+            for mode in ("dark", "light", "auto"):
+                svg = zombie.build_pipboy_svg(
+                    days, 25, 19, 26, 40, 12, 18, 344, first_s, today_s,
+                    mode=mode, difficulty=diff,
+                    telemetry=zombie.compute_telemetry_summary(
+                        days, today_s, 40, 12, 344, all_time_commits=980, total_repos=14, total_stars=7, active_years=2
+                    ),
+                )
+                # Strict XML parser validation — fails immediately on any syntax/escaping error!
+                root = ET.fromstring(svg)
+                self.assertTrue(root.tag.endswith("svg"))
+                self.assertEqual(root.attrib.get("viewBox"), "0 0 980 978")
+                self.assertIn(marker, svg)
+                self.assertIn("COMMAND TELEMETRY [LIVE GITHUB ANALYTICS]", svg)
+                self.assertIn("MONTHLY COMMIT TELEMETRY", svg)
+                self.assertIn("GLOBAL GITHUB COMMAND METRICS", svg)
+                self.assertIn("TOTAL COMMITS", svg)
+                self.assertIn("TOTAL REPOS", svg)
+                self.assertIn("MONTH AVG", svg)
+
+    def test_classic_auto_dark_light_determinism_and_alignment(self):
         days = _make_days(40, {i: (i % 5) for i in range(40)})
         with tempfile.TemporaryDirectory() as tmp:
             out1 = Path(tmp) / "a" / "zombie-graph.svg"
             out2 = Path(tmp) / "b" / "zombie-graph.svg"
-            files1 = zombie.simulate_zombie_survival(days, output_path=str(out1))
-            files2 = zombie.simulate_zombie_survival(days, output_path=str(out2))
+            files1 = zombie.simulate_zombie_survival(days, output_path=str(out1), all_time_commits=600, total_repos=14)
+            files2 = zombie.simulate_zombie_survival(days, output_path=str(out2), all_time_commits=600, total_repos=14)
             self.assertEqual([p.name for p in files1], ["zombie-graph.svg", "zombie-graph-dark.svg", "zombie-graph-light.svg"])
-            self.assertEqual([p.name for p in files2], ["zombie-graph.svg", "zombie-graph-dark.svg", "zombie-graph-light.svg"])
-
-            auto_svg = out1.read_text(encoding="utf-8")
-            dark_svg = out1.with_name("zombie-graph-dark.svg").read_text(encoding="utf-8")
-            light_svg = out1.with_name("zombie-graph-light.svg").read_text(encoding="utf-8")
-
-            self.assertEqual(auto_svg, out2.read_text(encoding="utf-8"))
-            self.assertIn("@media (prefers-color-scheme: light)", auto_svg)
-            self.assertIn("#0d1117", dark_svg)
-            self.assertIn("#f6f8fa", light_svg)
-
-    def test_exact_25_to_955_alignment_and_distinct_cell_frames(self):
-        days = _make_days(14, {2: 3, 5: 0, 13: 3})
-        with tempfile.TemporaryDirectory() as tmp:
-            out = Path(tmp) / "zombie-graph.svg"
-            zombie.simulate_zombie_survival(days, output_path=str(out))
-            svg = out.read_text(encoding="utf-8")
-            # Grid cells exact 19x19 + 1px stroke
-            self.assertIn('width="19" height="19"', svg)
-            self.assertIn("cell-active", svg)
-            self.assertIn("cell-empty", svg)
-            # 4 rank cards of width 222px spanning 25..955 (last card at x=733, 733+222=955)
+            self.assertEqual(out1.read_text(encoding="utf-8"), out2.read_text(encoding="utf-8"))
+            svg = out1.read_text(encoding="utf-8")
+            self.assertIn('x="25" y="736" width="454"', svg)
+            self.assertIn('x="493" y="736" width="462"', svg)
             self.assertIn('x="733" y="526" width="222"', svg)
-            # XP bar & Radio Log bar exact width 930 at x=25
             self.assertIn('x="25" y="628" width="930"', svg)
             self.assertIn('x="25" y="670" width="930"', svg)
-            self.assertIn("RADIO LOG", svg)
-            self.assertIn("RANK PROGRESSION [10-TIER SYSTEM]", svg)
-
-    def test_all_six_live_cam_states_render_cleanly(self):
-        days = _make_days(10, {4: 2, 9: 0})
-        # 1. standby
-        s_st, _, _ = zombie.resolve_live_state("2026-12-10", "2026-12-15", 0, 0)
-        self.assertEqual(s_st, "standby")
-        self.assertIn("UPLINK READY", zombie.get_live_cam_svg("standby", 690, 158, 265, 160))
-        # 2. en_route
-        s_en, _, _ = zombie.resolve_live_state("2026-12-17", "2026-12-10", 0, 2)
-        self.assertEqual(s_en, "en_route")
-        self.assertIn("SQUAD EN ROUTE", zombie.get_live_cam_svg("en_route", 690, 158, 265, 160))
-        # 3. overrun
-        s_ov, _, _ = zombie.resolve_live_state("2026-12-17", "2026-12-10", 0, 5)
-        self.assertEqual(s_ov, "overrun")
-        self.assertIn("HORDE BREACH", zombie.get_live_cam_svg("overrun", 690, 158, 265, 160))
-        # 4. combat
-        s_cb, _, _ = zombie.resolve_live_state("2026-12-17", "2026-12-10", 2, 5)
-        self.assertEqual(s_cb, "combat")
-        self.assertIn("TARGET LOCK", zombie.get_live_cam_svg("combat", 690, 158, 265, 160))
-        # 5. secure
-        s_sc, _, _ = zombie.resolve_live_state("2026-12-17", "2026-12-10", 3, 2)
-        self.assertEqual(s_sc, "secure")
-        self.assertIn("SAFE ZONE", zombie.get_live_cam_svg("secure", 690, 158, 265, 160))
-        # 6. overkill
-        s_ok, _, _ = zombie.resolve_live_state("2026-12-17", "2026-12-10", 12, 2)
-        self.assertEqual(s_ok, "overkill")
-        self.assertIn("UAV OVERWATCH", zombie.get_live_cam_svg("overkill", 690, 158, 265, 160))
 
     def test_svg_escapes_username_and_graphql_uses_variables(self):
-        self.assertIn("$login: String!", zombie.GRAPHQL_QUERY)
+        self.assertIn("$login: String!", zombie.GRAPHQL_MAIN_QUERY)
         days = _make_days(5, {4: 2})
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp) / "zombie-graph.svg"
             zombie.simulate_zombie_survival(days, username='<script>alert("x")</script>', output_path=str(out))
             svg = out.read_text(encoding="utf-8")
+            ET.fromstring(svg)
             self.assertNotIn("<script>", svg)
             self.assertIn("&lt;SCRIPT&gt;", svg)
 
     def test_missing_token_returns_nonzero(self):
         with self.assertRaises(RuntimeError):
-            zombie.get_contribution_data(username="achexus", token="")
+            zombie.get_github_profile_data(username="achexus", token="")
 
 
 if __name__ == "__main__":

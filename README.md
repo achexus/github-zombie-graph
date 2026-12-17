@@ -36,7 +36,7 @@ Survive the apocalypse by writing code! Every day, a deterministic number of zom
 * **Cleared:** Your Commits >= Zombies. Sector secured!
 * **Invaded:** Your Commits < Zombies. The sector is overrun.
 * **Survival Streak:** If you make **0 commits** in a day, your active "Survival Day" streak resets to 0. Don't break the chain!
-* **🖥️ UI Features:** Terminal aesthetics, a local radar, live cam, and a terminal-style XP loading bar.
+* **🖥️ UI Features:** Automatic Light/Dark Classic terminal, 6 tactical LIVE CAM states (Uplink, En Route, Breach Alert, Combat, Safe Zone, UAV Overkill), PPI sonar radar, 10-tier vector rank system, 130+ radio logs, XP bar, and an animated GitHub analytics deck (monthly commit bar chart + avg, all-time total commits, total repos, best streak, win rate).
 
 ### ⚔️ Difficulty Levels
 Control how many zombies spawn each day with the `difficulty` input:
@@ -149,7 +149,7 @@ Kod yazarak kıyametten sağ çıkın! Her gün, bölgenize belirli sayıda zomb
 * **Temizlendi (Cleared):** Commit >= Zombi. Bölge güvende!
 * **İstila Edildi (Invaded):** Commit < Zombi. Bölge ele geçirildi.
 * **Hayatta Kalma Serisi (Streak):** Bir gün boyunca hiç commit atmazsanız (0 commit), "Survival Day" seriniz 0'a sıfırlanır. Zinciri kırmayın!
-* **🖥️ Arayüz Özellikleri:** Terminal estetiği, yerel radar, canlı kamera ve terminal tarzı XP yükleme çubuğu.
+* **🖥️ Arayüz Özellikleri:** Otomatik Açık/Koyu Classic terminal, 6 farklı taktiksel LIVE CAM modu (Uplink, En Route, Horde Breach, Combat, Safe Zone, UAV Overkill), PPI sonar radar, 10 kademeli vektör rütbe sistemi, 130+ radyo kaydı, XP çubuğu ve canlı animasyonlu GitHub analitik paneli (aylık commit grafiği + günlük ortalama, toplam GitHub commit sayısı, toplam repo sayısı, en iyi seri ve savunma oranı).
 
 ### ⚔️ Zorluk Seviyeleri
 Her gün kaç zombinin saldıracağını `difficulty` parametresiyle belirleyin:
