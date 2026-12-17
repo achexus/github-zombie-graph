@@ -6,10 +6,10 @@ branding:
 
 inputs:
   github_token:
-    description: 'Verileri cekmek icin gerekli GitHub Token (secrets.GITHUB_TOKEN)'
+    description: 'GitHub Token used to query the GraphQL API (secrets.GITHUB_TOKEN or a read:user PAT for private contributions)'
     required: true
   github_username:
-    description: 'GitHub kullanici adi (Opsiyonel, otomatik bulunur)'
+    description: 'GitHub username (defaults to repository owner)'
     required: false
     default: ${{ github.repository_owner }}
   difficulty:
@@ -19,25 +19,41 @@ inputs:
   theme:
     description: 'Color theme for the SVG: classic, cyberpunk, fallout, resident_evil'
     required: false
-    default: 'cyberpunk'
+    default: 'classic'
+  timezone:
+    description: 'IANA timezone for resolving today (e.g. UTC, Europe/Istanbul, America/New_York)'
+    required: false
+    default: 'UTC'
+  start_date:
+    description: 'Optional YYYY-MM-DD start date for invasion XP/rank calculation (defaults to first active day in the 1-year calendar)'
+    required: false
+    default: ''
+  output_path:
+    description: 'Output SVG file path (default: zombie-graph.svg)'
+    required: false
+    default: 'zombie-graph.svg'
+  generate_all_themes:
+    description: 'Set to "true" to also output SVG files for every theme'
+    required: false
+    default: 'false'
 
 runs:
   using: "composite"
   steps:
     - name: Set up Python
-      uses: actions/setup-python@v4
+      uses: actions/setup-python@v5
       with:
-        python-version: '3.10'
-        
-    - name: Install dependencies
-      shell: bash
-      run: pip install requests python-dotenv
-        
-    - name: Run Zombie Script
+        python-version: '3.12'
+
+    - name: Run Zombie Survival Graph Generator
       shell: bash
       env:
         GITHUB_TOKEN: ${{ inputs.github_token }}
         GITHUB_USERNAME: ${{ inputs.github_username }}
         GITHUB_DIFFICULTY: ${{ inputs.difficulty }}
         GITHUB_THEME: ${{ inputs.theme }}
-      run: python ${{ github.action_path }}/zombie.py
+        GITHUB_TIMEZONE: ${{ inputs.timezone }}
+        GITHUB_START_DATE: ${{ inputs.start_date }}
+        GITHUB_OUTPUT_PATH: ${{ inputs.output_path }}
+        GITHUB_GENERATE_ALL_THEMES: ${{ inputs.generate_all_themes }}
+      run: python "${{ github.action_path }}/zombie.py"

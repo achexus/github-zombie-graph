@@ -1,2 +1,1 @@
-requests
-python-dotenv
+# Zero external runtime dependencies — uses Python 3.12 standard library only.

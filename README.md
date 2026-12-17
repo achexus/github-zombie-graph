@@ -54,7 +54,7 @@ Customize the look of your SVG with the `theme` input:
 | Value | Style |
 |-------|-------|
 | `classic` | The original pre-theming colors (neon green, dark background, crimson red) |
-| `cyberpunk` | Same neon-green cyberpunk palette — independently customizable |
+| `cyberpunk` | Neon magenta/purple (#ff00ff) cyberpunk palette on deep void purple |
 | `fallout` | Pip-Boy amber/orange on deep black |
 | `resident_evil` | Umbrella Corp — white text, deep red danger colors |
 
@@ -69,10 +69,16 @@ name: GitHub Zombie Survival Graph
 on:
   push:
     branches:
-      - main # Updates the graph every time you push code
+      - main
+    paths-ignore:
+      - "zombie-graph.svg"
   schedule:
-    - cron: "0 0 * * *" # Runs automatically every midnight
-  workflow_dispatch: # Allows manual trigger
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: zombie-survival-graph
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -85,17 +91,35 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Generate Zombie Survival Graph
-        uses: achexus/github-zombie-graph@v1.2.0
+        uses: achexus/github-zombie-graph@main
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           difficulty: normal      # easy | normal | hard | nightmare
-          theme: cyberpunk        # classic | cyberpunk | fallout | resident_evil
+          theme: classic          # classic | cyberpunk | fallout | resident_evil
+          timezone: UTC           # e.g. Europe/Istanbul, America/New_York
+          output_path: dist/zombie-graph.svg
 
-      - name: Commit and Push the generated SVG
-        uses: stefanzweifel/git-auto-commit-action@v5
-        with:
-          commit_message: "chore: update zombie survival graph"
-          file_pattern: zombie-graph.svg
+      - name: Publish SVG to orphan 'output' branch (no fake daily commits on main)
+        run: |
+          set -euo pipefail
+          NEW_SVG="$(pwd)/dist/zombie-graph.svg"
+          TMP_DIR="$(mktemp -d)"
+          if git ls-remote --exit-code --heads origin output >/dev/null 2>&1; then
+            git fetch origin output --depth=1
+            if git show origin/output:zombie-graph.svg > "${TMP_DIR}/prev.svg" 2>/dev/null && cmp -s "${TMP_DIR}/prev.svg" "${NEW_SVG}"; then
+              echo "No changes in zombie-graph.svg — skipping push."
+              exit 0
+            fi
+          fi
+          cd "${TMP_DIR}"
+          git init -b output
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp "${NEW_SVG}" zombie-graph.svg
+          git add zombie-graph.svg
+          git commit -m "chore: update zombie survival graph"
+          git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
+          git push --force origin output
 ```
 
 > **⚠️ Important Note:** Ensure your repository allows Actions to read and write. Go to **Settings > Actions > General**, scroll down to **Workflow permissions**, and select **"Read and write permissions"**.
@@ -105,7 +129,7 @@ Add the generated SVG to your profile's `README.md`:
 
 ```html
 <div align="center">
-  <img src="zombie-graph.svg" alt="My Zombie Survival Status" />
+  <img src="https://raw.githubusercontent.com/<YOUR_USERNAME>/<YOUR_USERNAME>/output/zombie-graph.svg" alt="My Zombie Survival Status" />
 </div>
 ```
 
@@ -138,7 +162,7 @@ SVG'nin görünümünü `theme` parametresiyle özelleştirin:
 | Değer | Stil |
 |-------|------|
 | `classic` | Orijinal eski renkler (neon yeşil, koyu arka plan, kırmızı tehlike) |
-| `cyberpunk` | Aynı neon-yeşil siberpunk paleti — bağımsız özelleştirilebilir |
+| `cyberpunk` | Derin mor arka plan üzerinde neon pembe/mor (#ff00ff) siberpunk paleti |
 | `fallout` | Pip-Boy amber/turuncu, çok koyu arka plan |
 | `resident_evil` | Umbrella Corp — beyaz metin, derin kırmızı tehlike renkleri |
 
@@ -153,10 +177,16 @@ name: GitHub Zombie Survival Graph
 on:
   push:
     branches:
-      - main # Her kod gönderdiğinizde grafiği günceller
+      - main
+    paths-ignore:
+      - "zombie-graph.svg"
   schedule:
-    - cron: "0 0 * * *" # Her gece yarısı otomatik çalışır
-  workflow_dispatch: # Manuel tetiklemeye izin verir
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: zombie-survival-graph
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -169,17 +199,35 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Generate Zombie Survival Graph
-        uses: achexus/github-zombie-graph@v1.2.0
+        uses: achexus/github-zombie-graph@main
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           difficulty: normal      # easy | normal | hard | nightmare
-          theme: cyberpunk        # classic | cyberpunk | fallout | resident_evil
+          theme: classic          # classic | cyberpunk | fallout | resident_evil
+          timezone: UTC           # e.g. Europe/Istanbul, America/New_York
+          output_path: dist/zombie-graph.svg
 
-      - name: Commit and Push the generated SVG
-        uses: stefanzweifel/git-auto-commit-action@v5
-        with:
-          commit_message: "chore: update zombie survival graph"
-          file_pattern: zombie-graph.svg
+      - name: Publish SVG to orphan 'output' branch (no fake daily commits on main)
+        run: |
+          set -euo pipefail
+          NEW_SVG="$(pwd)/dist/zombie-graph.svg"
+          TMP_DIR="$(mktemp -d)"
+          if git ls-remote --exit-code --heads origin output >/dev/null 2>&1; then
+            git fetch origin output --depth=1
+            if git show origin/output:zombie-graph.svg > "${TMP_DIR}/prev.svg" 2>/dev/null && cmp -s "${TMP_DIR}/prev.svg" "${NEW_SVG}"; then
+              echo "No changes in zombie-graph.svg — skipping push."
+              exit 0
+            fi
+          fi
+          cd "${TMP_DIR}"
+          git init -b output
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp "${NEW_SVG}" zombie-graph.svg
+          git add zombie-graph.svg
+          git commit -m "chore: update zombie survival graph"
+          git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
+          git push --force origin output
 ```
 
 > **⚠️ Önemli Not:** Deponuzun Action'lar için okuma ve yazma iznine sahip olduğundan emin olun. **Settings > Actions > General** sekmesine gidin, en alttaki **Workflow permissions** kısmından **"Read and write permissions"** seçeneğini işaretleyip kaydedin.
@@ -189,7 +237,7 @@ Oluşturulan SVG dosyasını profilinizin `README.md` dosyasına ekleyin:
 
 ```html
 <div align="center">
-  <img src="zombie-graph.svg" alt="My Zombie Survival Status" />
+  <img src="https://raw.githubusercontent.com/<YOUR_USERNAME>/<YOUR_USERNAME>/output/zombie-graph.svg" alt="My Zombie Survival Status" />
 </div>
 ```
 
@@ -222,7 +270,7 @@ Personaliza el aspecto de tu SVG con el parámetro `theme`:
 | Valor | Estilo |
 |-------|--------|
 | `classic` | Los colores originales (verde neón, fondo oscuro, rojo carmesí) |
-| `cyberpunk` | La misma paleta neón-verde — personalizable de forma independiente |
+| `cyberpunk` | Paleta cyberpunk magenta/púrpura neón (#ff00ff) sobre fondo oscuro |
 | `fallout` | Ámbar/naranja Pip-Boy sobre negro profundo |
 | `resident_evil` | Umbrella Corp — texto blanco, colores de peligro rojo intenso |
 
@@ -238,9 +286,15 @@ on:
   push:
     branches:
       - main
+    paths-ignore:
+      - "zombie-graph.svg"
   schedule:
     - cron: "0 0 * * *"
   workflow_dispatch:
+
+concurrency:
+  group: zombie-survival-graph
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -253,17 +307,35 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Generate Zombie Survival Graph
-        uses: achexus/github-zombie-graph@v1.2.0
+        uses: achexus/github-zombie-graph@main
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           difficulty: normal      # easy | normal | hard | nightmare
-          theme: cyberpunk        # classic | cyberpunk | fallout | resident_evil
+          theme: classic          # classic | cyberpunk | fallout | resident_evil
+          timezone: UTC           # e.g. Europe/Istanbul, America/New_York
+          output_path: dist/zombie-graph.svg
 
-      - name: Commit and Push the generated SVG
-        uses: stefanzweifel/git-auto-commit-action@v5
-        with:
-          commit_message: "chore: update zombie survival graph"
-          file_pattern: zombie-graph.svg
+      - name: Publish SVG to orphan 'output' branch (no fake daily commits on main)
+        run: |
+          set -euo pipefail
+          NEW_SVG="$(pwd)/dist/zombie-graph.svg"
+          TMP_DIR="$(mktemp -d)"
+          if git ls-remote --exit-code --heads origin output >/dev/null 2>&1; then
+            git fetch origin output --depth=1
+            if git show origin/output:zombie-graph.svg > "${TMP_DIR}/prev.svg" 2>/dev/null && cmp -s "${TMP_DIR}/prev.svg" "${NEW_SVG}"; then
+              echo "No changes in zombie-graph.svg — skipping push."
+              exit 0
+            fi
+          fi
+          cd "${TMP_DIR}"
+          git init -b output
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp "${NEW_SVG}" zombie-graph.svg
+          git add zombie-graph.svg
+          git commit -m "chore: update zombie survival graph"
+          git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
+          git push --force origin output
 ```
 
 > **⚠️ Nota Importante:** Asegúrate de que tu repositorio permite a las Actions leer y escribir. Ve a **Settings > Actions > General**, desplázate hasta **Workflow permissions** y selecciona **"Read and write permissions"**.
@@ -273,7 +345,7 @@ Añade el SVG generado al `README.md` de tu perfil:
 
 ```html
 <div align="center">
-  <img src="zombie-graph.svg" alt="My Zombie Survival Status" />
+  <img src="https://raw.githubusercontent.com/<YOUR_USERNAME>/<YOUR_USERNAME>/output/zombie-graph.svg" alt="My Zombie Survival Status" />
 </div>
 ```
 
@@ -306,7 +378,7 @@ Passe das Aussehen deiner SVG mit dem Parameter `theme` an:
 | Wert | Stil |
 |------|------|
 | `classic` | Die originalen Farben (Neongrün, dunkler Hintergrund, Dunkelrot) |
-| `cyberpunk` | Dieselbe Neongrün-Palette — unabhängig anpassbar |
+| `cyberpunk` | Neon-Magenta/Lila (#ff00ff) Cyberpunk-Palette auf dunklem Hintergrund |
 | `fallout` | Pip-Boy Bernstein/Orange auf tiefem Schwarz |
 | `resident_evil` | Umbrella Corp — weißer Text, tiefrote Gefahrenfarben |
 
@@ -322,9 +394,15 @@ on:
   push:
     branches:
       - main
+    paths-ignore:
+      - "zombie-graph.svg"
   schedule:
     - cron: "0 0 * * *"
   workflow_dispatch:
+
+concurrency:
+  group: zombie-survival-graph
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -337,17 +415,35 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Generate Zombie Survival Graph
-        uses: achexus/github-zombie-graph@v1.2.0
+        uses: achexus/github-zombie-graph@main
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           difficulty: normal      # easy | normal | hard | nightmare
-          theme: cyberpunk        # classic | cyberpunk | fallout | resident_evil
+          theme: classic          # classic | cyberpunk | fallout | resident_evil
+          timezone: UTC           # e.g. Europe/Istanbul, America/New_York
+          output_path: dist/zombie-graph.svg
 
-      - name: Commit and Push the generated SVG
-        uses: stefanzweifel/git-auto-commit-action@v5
-        with:
-          commit_message: "chore: update zombie survival graph"
-          file_pattern: zombie-graph.svg
+      - name: Publish SVG to orphan 'output' branch (no fake daily commits on main)
+        run: |
+          set -euo pipefail
+          NEW_SVG="$(pwd)/dist/zombie-graph.svg"
+          TMP_DIR="$(mktemp -d)"
+          if git ls-remote --exit-code --heads origin output >/dev/null 2>&1; then
+            git fetch origin output --depth=1
+            if git show origin/output:zombie-graph.svg > "${TMP_DIR}/prev.svg" 2>/dev/null && cmp -s "${TMP_DIR}/prev.svg" "${NEW_SVG}"; then
+              echo "No changes in zombie-graph.svg — skipping push."
+              exit 0
+            fi
+          fi
+          cd "${TMP_DIR}"
+          git init -b output
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp "${NEW_SVG}" zombie-graph.svg
+          git add zombie-graph.svg
+          git commit -m "chore: update zombie survival graph"
+          git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
+          git push --force origin output
 ```
 
 > **⚠️ Wichtiger Hinweis:** Stelle sicher, dass dein Repository Lese- und Schreibrechte für Actions erlaubt. Gehe zu **Settings > Actions > General**, scrolle zu **Workflow permissions** und wähle **"Read and write permissions"**.
@@ -357,7 +453,7 @@ Füge die generierte SVG-Datei zur `README.md` deines Profils hinzu:
 
 ```html
 <div align="center">
-  <img src="zombie-graph.svg" alt="My Zombie Survival Status" />
+  <img src="https://raw.githubusercontent.com/<YOUR_USERNAME>/<YOUR_USERNAME>/output/zombie-graph.svg" alt="My Zombie Survival Status" />
 </div>
 ```
 
@@ -406,9 +502,15 @@ on:
   push:
     branches:
       - main
+    paths-ignore:
+      - "zombie-graph.svg"
   schedule:
     - cron: "0 0 * * *"
   workflow_dispatch:
+
+concurrency:
+  group: zombie-survival-graph
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -421,17 +523,35 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Generate Zombie Survival Graph
-        uses: achexus/github-zombie-graph@v1.2.0
+        uses: achexus/github-zombie-graph@main
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           difficulty: normal      # easy | normal | hard | nightmare
-          theme: cyberpunk        # classic | cyberpunk | fallout | resident_evil
+          theme: classic          # classic | cyberpunk | fallout | resident_evil
+          timezone: UTC           # e.g. Europe/Istanbul, America/New_York
+          output_path: dist/zombie-graph.svg
 
-      - name: Commit and Push the generated SVG
-        uses: stefanzweifel/git-auto-commit-action@v5
-        with:
-          commit_message: "chore: update zombie survival graph"
-          file_pattern: zombie-graph.svg
+      - name: Publish SVG to orphan 'output' branch (no fake daily commits on main)
+        run: |
+          set -euo pipefail
+          NEW_SVG="$(pwd)/dist/zombie-graph.svg"
+          TMP_DIR="$(mktemp -d)"
+          if git ls-remote --exit-code --heads origin output >/dev/null 2>&1; then
+            git fetch origin output --depth=1
+            if git show origin/output:zombie-graph.svg > "${TMP_DIR}/prev.svg" 2>/dev/null && cmp -s "${TMP_DIR}/prev.svg" "${NEW_SVG}"; then
+              echo "No changes in zombie-graph.svg — skipping push."
+              exit 0
+            fi
+          fi
+          cd "${TMP_DIR}"
+          git init -b output
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp "${NEW_SVG}" zombie-graph.svg
+          git add zombie-graph.svg
+          git commit -m "chore: update zombie survival graph"
+          git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
+          git push --force origin output
 ```
 
 > **⚠️ Remarque Importante :** Assurez-vous que votre dépôt autorise les Actions à lire et écrire. Allez dans **Settings > Actions > General**, descendez jusqu'à **Workflow permissions**, et sélectionnez **"Read and write permissions"**.
@@ -441,7 +561,7 @@ Ajoutez le SVG généré au `README.md` de votre profil :
 
 ```html
 <div align="center">
-  <img src="zombie-graph.svg" alt="My Zombie Survival Status" />
+  <img src="https://raw.githubusercontent.com/<YOUR_USERNAME>/<YOUR_USERNAME>/output/zombie-graph.svg" alt="My Zombie Survival Status" />
 </div>
 ```
 
@@ -490,9 +610,15 @@ on:
   push:
     branches:
       - main
+    paths-ignore:
+      - "zombie-graph.svg"
   schedule:
     - cron: "0 0 * * *"
   workflow_dispatch:
+
+concurrency:
+  group: zombie-survival-graph
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -505,17 +631,35 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Generate Zombie Survival Graph
-        uses: achexus/github-zombie-graph@v1.2.0
+        uses: achexus/github-zombie-graph@main
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           difficulty: normal      # easy | normal | hard | nightmare
-          theme: cyberpunk        # classic | cyberpunk | fallout | resident_evil
+          theme: classic          # classic | cyberpunk | fallout | resident_evil
+          timezone: UTC           # e.g. Europe/Istanbul, America/New_York
+          output_path: dist/zombie-graph.svg
 
-      - name: Commit and Push the generated SVG
-        uses: stefanzweifel/git-auto-commit-action@v5
-        with:
-          commit_message: "chore: update zombie survival graph"
-          file_pattern: zombie-graph.svg
+      - name: Publish SVG to orphan 'output' branch (no fake daily commits on main)
+        run: |
+          set -euo pipefail
+          NEW_SVG="$(pwd)/dist/zombie-graph.svg"
+          TMP_DIR="$(mktemp -d)"
+          if git ls-remote --exit-code --heads origin output >/dev/null 2>&1; then
+            git fetch origin output --depth=1
+            if git show origin/output:zombie-graph.svg > "${TMP_DIR}/prev.svg" 2>/dev/null && cmp -s "${TMP_DIR}/prev.svg" "${NEW_SVG}"; then
+              echo "No changes in zombie-graph.svg — skipping push."
+              exit 0
+            fi
+          fi
+          cd "${TMP_DIR}"
+          git init -b output
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp "${NEW_SVG}" zombie-graph.svg
+          git add zombie-graph.svg
+          git commit -m "chore: update zombie survival graph"
+          git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
+          git push --force origin output
 ```
 
 > **⚠️ Nota Importante:** Assicurati che il tuo repository consenta alle Action di leggere e scrivere. Vai su **Settings > Actions > General**, scorri fino a **Workflow permissions** e seleziona **"Read and write permissions"**.
@@ -525,7 +669,7 @@ Aggiungi l'SVG generato al `README.md` del tuo profilo:
 
 ```html
 <div align="center">
-  <img src="zombie-graph.svg" alt="My Zombie Survival Status" />
+  <img src="https://raw.githubusercontent.com/<YOUR_USERNAME>/<YOUR_USERNAME>/output/zombie-graph.svg" alt="My Zombie Survival Status" />
 </div>
 ```
 
@@ -558,7 +702,7 @@ Personalize a aparência do seu SVG com o parâmetro `theme`:
 | Valor | Estilo |
 |-------|--------|
 | `classic` | As cores originais (verde neon, fundo escuro, vermelho carmesim) |
-| `cyberpunk` | A mesma paleta neon-verde — personalizável de forma independente |
+| `cyberpunk` | Paleta cyberpunk magenta/roxo neon (#ff00ff) em fundo escuro |
 | `fallout` | Âmbar/laranja Pip-Boy sobre preto profundo |
 | `resident_evil` | Umbrella Corp — texto branco, cores de perigo vermelho intenso |
 
@@ -574,9 +718,15 @@ on:
   push:
     branches:
       - main
+    paths-ignore:
+      - "zombie-graph.svg"
   schedule:
     - cron: "0 0 * * *"
   workflow_dispatch:
+
+concurrency:
+  group: zombie-survival-graph
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -589,17 +739,35 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Generate Zombie Survival Graph
-        uses: achexus/github-zombie-graph@v1.2.0
+        uses: achexus/github-zombie-graph@main
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           difficulty: normal      # easy | normal | hard | nightmare
-          theme: cyberpunk        # classic | cyberpunk | fallout | resident_evil
+          theme: classic          # classic | cyberpunk | fallout | resident_evil
+          timezone: UTC           # e.g. Europe/Istanbul, America/New_York
+          output_path: dist/zombie-graph.svg
 
-      - name: Commit and Push the generated SVG
-        uses: stefanzweifel/git-auto-commit-action@v5
-        with:
-          commit_message: "chore: update zombie survival graph"
-          file_pattern: zombie-graph.svg
+      - name: Publish SVG to orphan 'output' branch (no fake daily commits on main)
+        run: |
+          set -euo pipefail
+          NEW_SVG="$(pwd)/dist/zombie-graph.svg"
+          TMP_DIR="$(mktemp -d)"
+          if git ls-remote --exit-code --heads origin output >/dev/null 2>&1; then
+            git fetch origin output --depth=1
+            if git show origin/output:zombie-graph.svg > "${TMP_DIR}/prev.svg" 2>/dev/null && cmp -s "${TMP_DIR}/prev.svg" "${NEW_SVG}"; then
+              echo "No changes in zombie-graph.svg — skipping push."
+              exit 0
+            fi
+          fi
+          cd "${TMP_DIR}"
+          git init -b output
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp "${NEW_SVG}" zombie-graph.svg
+          git add zombie-graph.svg
+          git commit -m "chore: update zombie survival graph"
+          git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
+          git push --force origin output
 ```
 
 > **⚠️ Nota Importante:** Certifique-se de que seu repositório permite que as Actions leiam e escrevam. Vá para **Settings > Actions > General**, role até **Workflow permissions** e selecione **"Read and write permissions"**.
@@ -609,7 +777,7 @@ Adicione o SVG gerado ao `README.md` do seu perfil:
 
 ```html
 <div align="center">
-  <img src="zombie-graph.svg" alt="My Zombie Survival Status" />
+  <img src="https://raw.githubusercontent.com/<YOUR_USERNAME>/<YOUR_USERNAME>/output/zombie-graph.svg" alt="My Zombie Survival Status" />
 </div>
 ```
 
@@ -642,7 +810,7 @@ Adicione o SVG gerado ao `README.md` do seu perfil:
 | Значение | Стиль |
 |----------|-------|
 | `classic` | Оригинальные цвета (неоновый зелёный, тёмный фон, тёмно-красный) |
-| `cyberpunk` | Та же неоново-зелёная палитра — независимо настраиваемая |
+| `cyberpunk` | Неоново-пурпурная (#ff00ff) киберпанк-палитра на тёмном фоне |
 | `fallout` | Янтарный/оранжевый Pip-Boy на глубоком чёрном |
 | `resident_evil` | Umbrella Corp — белый текст, насыщенный красный для опасности |
 
@@ -658,9 +826,15 @@ on:
   push:
     branches:
       - main
+    paths-ignore:
+      - "zombie-graph.svg"
   schedule:
     - cron: "0 0 * * *"
   workflow_dispatch:
+
+concurrency:
+  group: zombie-survival-graph
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -673,17 +847,35 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Generate Zombie Survival Graph
-        uses: achexus/github-zombie-graph@v1.2.0
+        uses: achexus/github-zombie-graph@main
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           difficulty: normal      # easy | normal | hard | nightmare
-          theme: cyberpunk        # classic | cyberpunk | fallout | resident_evil
+          theme: classic          # classic | cyberpunk | fallout | resident_evil
+          timezone: UTC           # e.g. Europe/Istanbul, America/New_York
+          output_path: dist/zombie-graph.svg
 
-      - name: Commit and Push the generated SVG
-        uses: stefanzweifel/git-auto-commit-action@v5
-        with:
-          commit_message: "chore: update zombie survival graph"
-          file_pattern: zombie-graph.svg
+      - name: Publish SVG to orphan 'output' branch (no fake daily commits on main)
+        run: |
+          set -euo pipefail
+          NEW_SVG="$(pwd)/dist/zombie-graph.svg"
+          TMP_DIR="$(mktemp -d)"
+          if git ls-remote --exit-code --heads origin output >/dev/null 2>&1; then
+            git fetch origin output --depth=1
+            if git show origin/output:zombie-graph.svg > "${TMP_DIR}/prev.svg" 2>/dev/null && cmp -s "${TMP_DIR}/prev.svg" "${NEW_SVG}"; then
+              echo "No changes in zombie-graph.svg — skipping push."
+              exit 0
+            fi
+          fi
+          cd "${TMP_DIR}"
+          git init -b output
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp "${NEW_SVG}" zombie-graph.svg
+          git add zombie-graph.svg
+          git commit -m "chore: update zombie survival graph"
+          git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
+          git push --force origin output
 ```
 
 > **⚠️ Важное Примечание:** Убедитесь, что ваш репозиторий разрешает Actions чтение и запись. Перейдите в **Settings > Actions > General**, прокрутите до **Workflow permissions** и выберите **"Read and write permissions"**.
@@ -693,7 +885,7 @@ jobs:
 
 ```html
 <div align="center">
-  <img src="zombie-graph.svg" alt="My Zombie Survival Status" />
+  <img src="https://raw.githubusercontent.com/<YOUR_USERNAME>/<YOUR_USERNAME>/output/zombie-graph.svg" alt="My Zombie Survival Status" />
 </div>
 ```
 
@@ -726,7 +918,7 @@ Pas het uiterlijk van je SVG aan met de parameter `theme`:
 | Waarde | Stijl |
 |--------|-------|
 | `classic` | De originele kleuren (neongroen, donkere achtergrond, donkerrood) |
-| `cyberpunk` | Dezelfde neongroene paletten — onafhankelijk aanpasbaar |
+| `cyberpunk` | Neon magenta/paarse (#ff00ff) cyberpunk-palet op donkere achtergrond |
 | `fallout` | Pip-Boy amber/oranje op diep zwart |
 | `resident_evil` | Umbrella Corp — witte tekst, dieprode gevaarskleur |
 
@@ -742,9 +934,15 @@ on:
   push:
     branches:
       - main
+    paths-ignore:
+      - "zombie-graph.svg"
   schedule:
     - cron: "0 0 * * *"
   workflow_dispatch:
+
+concurrency:
+  group: zombie-survival-graph
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -757,17 +955,35 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Generate Zombie Survival Graph
-        uses: achexus/github-zombie-graph@v1.2.0
+        uses: achexus/github-zombie-graph@main
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           difficulty: normal      # easy | normal | hard | nightmare
-          theme: cyberpunk        # classic | cyberpunk | fallout | resident_evil
+          theme: classic          # classic | cyberpunk | fallout | resident_evil
+          timezone: UTC           # e.g. Europe/Istanbul, America/New_York
+          output_path: dist/zombie-graph.svg
 
-      - name: Commit and Push the generated SVG
-        uses: stefanzweifel/git-auto-commit-action@v5
-        with:
-          commit_message: "chore: update zombie survival graph"
-          file_pattern: zombie-graph.svg
+      - name: Publish SVG to orphan 'output' branch (no fake daily commits on main)
+        run: |
+          set -euo pipefail
+          NEW_SVG="$(pwd)/dist/zombie-graph.svg"
+          TMP_DIR="$(mktemp -d)"
+          if git ls-remote --exit-code --heads origin output >/dev/null 2>&1; then
+            git fetch origin output --depth=1
+            if git show origin/output:zombie-graph.svg > "${TMP_DIR}/prev.svg" 2>/dev/null && cmp -s "${TMP_DIR}/prev.svg" "${NEW_SVG}"; then
+              echo "No changes in zombie-graph.svg — skipping push."
+              exit 0
+            fi
+          fi
+          cd "${TMP_DIR}"
+          git init -b output
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp "${NEW_SVG}" zombie-graph.svg
+          git add zombie-graph.svg
+          git commit -m "chore: update zombie survival graph"
+          git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
+          git push --force origin output
 ```
 
 > **⚠️ Belangrijke Opmerking:** Zorg ervoor dat je repository Actions toestaat om te lezen en schrijven. Ga naar **Settings > Actions > General**, scrol naar **Workflow permissions** en selecteer **"Read and write permissions"**.
@@ -777,7 +993,7 @@ Voeg de gegenereerde SVG toe aan de `README.md` van je profiel:
 
 ```html
 <div align="center">
-  <img src="zombie-graph.svg" alt="My Zombie Survival Status" />
+  <img src="https://raw.githubusercontent.com/<YOUR_USERNAME>/<YOUR_USERNAME>/output/zombie-graph.svg" alt="My Zombie Survival Status" />
 </div>
 ```
 
@@ -826,9 +1042,15 @@ on:
   push:
     branches:
       - main
+    paths-ignore:
+      - "zombie-graph.svg"
   schedule:
     - cron: "0 0 * * *"
   workflow_dispatch:
+
+concurrency:
+  group: zombie-survival-graph
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -841,17 +1063,35 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Generate Zombie Survival Graph
-        uses: achexus/github-zombie-graph@v1.2.0
+        uses: achexus/github-zombie-graph@main
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           difficulty: normal      # easy | normal | hard | nightmare
-          theme: cyberpunk        # classic | cyberpunk | fallout | resident_evil
+          theme: classic          # classic | cyberpunk | fallout | resident_evil
+          timezone: UTC           # e.g. Europe/Istanbul, America/New_York
+          output_path: dist/zombie-graph.svg
 
-      - name: Commit and Push the generated SVG
-        uses: stefanzweifel/git-auto-commit-action@v5
-        with:
-          commit_message: "chore: update zombie survival graph"
-          file_pattern: zombie-graph.svg
+      - name: Publish SVG to orphan 'output' branch (no fake daily commits on main)
+        run: |
+          set -euo pipefail
+          NEW_SVG="$(pwd)/dist/zombie-graph.svg"
+          TMP_DIR="$(mktemp -d)"
+          if git ls-remote --exit-code --heads origin output >/dev/null 2>&1; then
+            git fetch origin output --depth=1
+            if git show origin/output:zombie-graph.svg > "${TMP_DIR}/prev.svg" 2>/dev/null && cmp -s "${TMP_DIR}/prev.svg" "${NEW_SVG}"; then
+              echo "No changes in zombie-graph.svg — skipping push."
+              exit 0
+            fi
+          fi
+          cd "${TMP_DIR}"
+          git init -b output
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp "${NEW_SVG}" zombie-graph.svg
+          git add zombie-graph.svg
+          git commit -m "chore: update zombie survival graph"
+          git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
+          git push --force origin output
 ```
 
 > **⚠️ Ważna Uwaga:** Upewnij się, że Twoje repozytorium zezwala Actions na odczyt i zapis. Przejdź do **Settings > Actions > General**, przewiń do **Workflow permissions** i wybierz **"Read and write permissions"**.
@@ -861,6 +1101,6 @@ Dodaj wygenerowany plik SVG do `README.md` w swoim profilu:
 
 ```html
 <div align="center">
-  <img src="zombie-graph.svg" alt="My Zombie Survival Status" />
+  <img src="https://raw.githubusercontent.com/<YOUR_USERNAME>/<YOUR_USERNAME>/output/zombie-graph.svg" alt="My Zombie Survival Status" />
 </div>
 ```
