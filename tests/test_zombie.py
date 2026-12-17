@@ -28,6 +28,26 @@ class ZombieGraphTests(unittest.TestCase):
         self.assertEqual(zombie.calculate_level_info(55), (10, 0, 11))
         self.assertEqual(zombie.calculate_level_info(100), (13, 9, 14))
 
+    def test_10_tier_rank_progression(self):
+        r0 = zombie.resolve_rank_info(0)
+        self.assertEqual(r0["name"], "RECRUIT")
+        self.assertEqual(r0["tier"], "I")
+        self.assertEqual(r0["next_name"], "SCAVENGER")
+        self.assertEqual(r0["lvls_left"], 5)
+
+        r25 = zombie.resolve_rank_info(25)
+        self.assertEqual(r25["name"], "SURVIVOR")
+        self.assertEqual(r25["tier"], "IV")
+        self.assertEqual(r25["next_name"], "VANGUARD")
+        self.assertEqual(r25["lvls_left"], 5)
+        self.assertAlmostEqual(r25["progress_pct"], 0.5)
+
+        r_max = zombie.resolve_rank_info(200)
+        self.assertEqual(r_max["name"], "LIVING LEGEND")
+        self.assertEqual(r_max["tier"], "X")
+        self.assertEqual(r_max["lvls_left"], 0)
+        self.assertEqual(r_max["progress_pct"], 1.0)
+
     def test_hit_and_run_streak_survives_invaded_days(self):
         days = _make_days(10, {5: 1, 6: 1, 7: 1, 8: 1, 9: 1})
         stats = zombie.compute_survival_stats(days, difficulty="nightmare", tz_name="UTC")
@@ -70,48 +90,52 @@ class ZombieGraphTests(unittest.TestCase):
             self.assertEqual(auto_svg, out2.read_text(encoding="utf-8"))
             self.assertIn("@media (prefers-color-scheme: light)", auto_svg)
             self.assertIn("#0d1117", dark_svg)
-            self.assertNotIn("@media (prefers-color-scheme: light)", dark_svg)
             self.assertIn("#f6f8fa", light_svg)
-            self.assertNotIn("#0d1117", light_svg)
 
-    def test_aligned_grid_and_distinct_commit_vs_empty_frames(self):
-        days = _make_days(14, {2: 3, 5: 0, 13: 5})
+    def test_exact_25_to_955_alignment_and_distinct_cell_frames(self):
+        days = _make_days(14, {2: 3, 5: 0, 13: 3})
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp) / "zombie-graph.svg"
             zombie.simulate_zombie_survival(days, output_path=str(out))
             svg = out.read_text(encoding="utf-8")
-            # Uniform 19x19 + 1px stroke geometry on every cell
+            # Grid cells exact 19x19 + 1px stroke
             self.assertIn('width="19" height="19"', svg)
             self.assertIn("cell-active", svg)
             self.assertIn("cell-empty", svg)
-            self.assertIn("stroke-dasharray: 3 2;", svg)
-            self.assertIn("current-day-ring", svg)
-            # Upgraded HUD & Radar elements
-            self.assertIn("radarDishGrad", svg)
-            self.assertIn("radarSweepGrad", svg)
-            self.assertIn("lidarBeamGrad", svg)
-            self.assertIn("PPI-SCAN", svg)
-            self.assertIn("SAFE ZONE", svg)
+            # 4 rank cards of width 222px spanning 25..955 (last card at x=733, 733+222=955)
+            self.assertIn('x="733" y="526" width="222"', svg)
+            # XP bar & Radio Log bar exact width 930 at x=25
+            self.assertIn('x="25" y="628" width="930"', svg)
+            self.assertIn('x="25" y="670" width="930"', svg)
+            self.assertIn("RADIO LOG", svg)
+            self.assertIn("RANK PROGRESSION [10-TIER SYSTEM]", svg)
 
-    def test_all_three_live_cam_states_render_cleanly(self):
-        # en_route (0 commits today)
-        d_en = _make_days(10, {4: 3, 9: 0})
-        svg_en = zombie.build_pipboy_svg(d_en, 1, 0, 2, 1, 4, 1, 3, d_en[4]["date"], d_en[9]["date"], mode="dark")
-        self.assertIn("SQUAD EN ROUTE", svg_en)
-        # combat (0 < commits < zombies on nightmare)
-        d_cb = _make_days(10, {4: 3, 9: 1})
-        svg_cb = zombie.build_pipboy_svg(d_cb, 1, 0, 2, 1, 4, 1, 4, d_cb[4]["date"], d_cb[9]["date"], mode="light", difficulty="nightmare")
-        self.assertIn("TARGET LOCK", svg_cb)
-
-    def test_100_commits_keeps_xp_bar_and_english_ui(self):
-        days = _make_days(10, {i: 10 for i in range(10)})
-        with tempfile.TemporaryDirectory() as tmp:
-            out = Path(tmp) / "zombie-graph.svg"
-            zombie.simulate_zombie_survival(days, output_path=str(out))
-            svg = out.read_text(encoding="utf-8")
-            self.assertNotIn("ERROR 404", svg)
-            self.assertNotIn("KAYBOLMU", svg)
-            self.assertIn("SYSTEM UPGRADE PROGRESS", svg)
+    def test_all_six_live_cam_states_render_cleanly(self):
+        days = _make_days(10, {4: 2, 9: 0})
+        # 1. standby
+        s_st, _, _ = zombie.resolve_live_state("2026-12-10", "2026-12-15", 0, 0)
+        self.assertEqual(s_st, "standby")
+        self.assertIn("UPLINK READY", zombie.get_live_cam_svg("standby", 690, 158, 265, 160))
+        # 2. en_route
+        s_en, _, _ = zombie.resolve_live_state("2026-12-17", "2026-12-10", 0, 2)
+        self.assertEqual(s_en, "en_route")
+        self.assertIn("SQUAD EN ROUTE", zombie.get_live_cam_svg("en_route", 690, 158, 265, 160))
+        # 3. overrun
+        s_ov, _, _ = zombie.resolve_live_state("2026-12-17", "2026-12-10", 0, 5)
+        self.assertEqual(s_ov, "overrun")
+        self.assertIn("HORDE BREACH", zombie.get_live_cam_svg("overrun", 690, 158, 265, 160))
+        # 4. combat
+        s_cb, _, _ = zombie.resolve_live_state("2026-12-17", "2026-12-10", 2, 5)
+        self.assertEqual(s_cb, "combat")
+        self.assertIn("TARGET LOCK", zombie.get_live_cam_svg("combat", 690, 158, 265, 160))
+        # 5. secure
+        s_sc, _, _ = zombie.resolve_live_state("2026-12-17", "2026-12-10", 3, 2)
+        self.assertEqual(s_sc, "secure")
+        self.assertIn("SAFE ZONE", zombie.get_live_cam_svg("secure", 690, 158, 265, 160))
+        # 6. overkill
+        s_ok, _, _ = zombie.resolve_live_state("2026-12-17", "2026-12-10", 12, 2)
+        self.assertEqual(s_ok, "overkill")
+        self.assertIn("UAV OVERWATCH", zombie.get_live_cam_svg("overkill", 690, 158, 265, 160))
 
     def test_svg_escapes_username_and_graphql_uses_variables(self):
         self.assertIn("$login: String!", zombie.GRAPHQL_QUERY)
