@@ -48,15 +48,8 @@ Control how many zombies spawn each day with the `difficulty` input:
 | `hard` | 3 – 6 | You'd better commit daily |
 | `nightmare` | 5 – 10 | Extreme pressure. No rest. |
 
-### 🎨 Themes
-Customize the look of your SVG with the `theme` input:
-
-| Value | Style |
-|-------|-------|
-| `classic` | The original pre-theming colors (neon green, dark background, crimson red) |
-| `cyberpunk` | Neon magenta/purple (#ff00ff) cyberpunk palette on deep void purple |
-| `fallout` | Pip-Boy amber/orange on deep black |
-| `resident_evil` | Umbrella Corp — white text, deep red danger colors |
+### 🎨 Automatic Light & Dark Mode (Classic)
+Uses the signature **Classic** tactical radar palette and adapts automatically to GitHub's **Light** and **Dark** themes (`zombie-graph-light.svg`, `zombie-graph-dark.svg`, and auto-adaptive `zombie-graph.svg`).
 
 ### 🚀 How to Use
 
@@ -71,7 +64,7 @@ on:
     branches:
       - main
     paths-ignore:
-      - "zombie-graph.svg"
+      - "zombie-graph*.svg"
   schedule:
     - cron: "0 0 * * *"
   workflow_dispatch:
@@ -95,28 +88,36 @@ jobs:
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           difficulty: normal      # easy | normal | hard | nightmare
-          theme: classic          # classic | cyberpunk | fallout | resident_evil
           timezone: UTC           # e.g. Europe/Istanbul, America/New_York
           output_path: dist/zombie-graph.svg
 
-      - name: Publish SVG to orphan 'output' branch (no fake daily commits on main)
+      - name: Publish SVGs to orphan 'output' branch (no fake daily commits on main)
         run: |
           set -euo pipefail
-          NEW_SVG="$(pwd)/dist/zombie-graph.svg"
+          DIST_DIR="$(pwd)/dist"
           TMP_DIR="$(mktemp -d)"
+          CHANGED=0
           if git ls-remote --exit-code --heads origin output >/dev/null 2>&1; then
             git fetch origin output --depth=1
-            if git show origin/output:zombie-graph.svg > "${TMP_DIR}/prev.svg" 2>/dev/null && cmp -s "${TMP_DIR}/prev.svg" "${NEW_SVG}"; then
-              echo "No changes in zombie-graph.svg — skipping push."
-              exit 0
-            fi
+            for f in zombie-graph.svg zombie-graph-dark.svg zombie-graph-light.svg; do
+              if ! git show "origin/output:${f}" > "${TMP_DIR}/prev_${f}" 2>/dev/null || ! cmp -s "${TMP_DIR}/prev_${f}" "${DIST_DIR}/${f}"; then
+                CHANGED=1
+                break
+              fi
+            done
+          else
+            CHANGED=1
+          fi
+          if [ "${CHANGED}" -eq 0 ]; then
+            echo "No changes in zombie SVGs — skipping push."
+            exit 0
           fi
           cd "${TMP_DIR}"
           git init -b output
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          cp "${NEW_SVG}" zombie-graph.svg
-          git add zombie-graph.svg
+          cp "${DIST_DIR}/zombie-graph.svg" "${DIST_DIR}/zombie-graph-dark.svg" "${DIST_DIR}/zombie-graph-light.svg" .
+          git add zombie-graph.svg zombie-graph-dark.svg zombie-graph-light.svg
           git commit -m "chore: update zombie survival graph"
           git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
           git push --force origin output
@@ -129,7 +130,11 @@ Add the generated SVG to your profile's `README.md`:
 
 ```html
 <div align="center">
-  <img src="https://raw.githubusercontent.com/<YOUR_USERNAME>/<YOUR_USERNAME>/output/zombie-graph.svg" alt="My Zombie Survival Status" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/<YOUR_USERNAME>/<YOUR_USERNAME>/output/zombie-graph-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/<YOUR_USERNAME>/<YOUR_USERNAME>/output/zombie-graph-light.svg" />
+    <img src="https://raw.githubusercontent.com/<YOUR_USERNAME>/<YOUR_USERNAME>/output/zombie-graph-dark.svg" alt="My Zombie Survival Status" />
+  </picture>
 </div>
 ```
 
@@ -156,15 +161,8 @@ Her gün kaç zombinin saldıracağını `difficulty` parametresiyle belirleyin:
 | `hard` | 3 – 6 | Her gün commit atmak zorundasın |
 | `nightmare` | 5 – 10 | Aşırı baskı. Dinlenme yok. |
 
-### 🎨 Temalar
-SVG'nin görünümünü `theme` parametresiyle özelleştirin:
-
-| Değer | Stil |
-|-------|------|
-| `classic` | Orijinal eski renkler (neon yeşil, koyu arka plan, kırmızı tehlike) |
-| `cyberpunk` | Derin mor arka plan üzerinde neon pembe/mor (#ff00ff) siberpunk paleti |
-| `fallout` | Pip-Boy amber/turuncu, çok koyu arka plan |
-| `resident_evil` | Umbrella Corp — beyaz metin, derin kırmızı tehlike renkleri |
+### 🎨 Automatic Light & Dark Mode (Classic)
+Uses the signature **Classic** tactical radar palette and adapts automatically to GitHub's **Light** and **Dark** themes (`zombie-graph-light.svg`, `zombie-graph-dark.svg`, and auto-adaptive `zombie-graph.svg`).
 
 ### 🚀 Nasıl Kullanılır?
 
@@ -179,7 +177,7 @@ on:
     branches:
       - main
     paths-ignore:
-      - "zombie-graph.svg"
+      - "zombie-graph*.svg"
   schedule:
     - cron: "0 0 * * *"
   workflow_dispatch:
@@ -203,28 +201,36 @@ jobs:
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           difficulty: normal      # easy | normal | hard | nightmare
-          theme: classic          # classic | cyberpunk | fallout | resident_evil
           timezone: UTC           # e.g. Europe/Istanbul, America/New_York
           output_path: dist/zombie-graph.svg
 
-      - name: Publish SVG to orphan 'output' branch (no fake daily commits on main)
+      - name: Publish SVGs to orphan 'output' branch (no fake daily commits on main)
         run: |
           set -euo pipefail
-          NEW_SVG="$(pwd)/dist/zombie-graph.svg"
+          DIST_DIR="$(pwd)/dist"
           TMP_DIR="$(mktemp -d)"
+          CHANGED=0
           if git ls-remote --exit-code --heads origin output >/dev/null 2>&1; then
             git fetch origin output --depth=1
-            if git show origin/output:zombie-graph.svg > "${TMP_DIR}/prev.svg" 2>/dev/null && cmp -s "${TMP_DIR}/prev.svg" "${NEW_SVG}"; then
-              echo "No changes in zombie-graph.svg — skipping push."
-              exit 0
-            fi
+            for f in zombie-graph.svg zombie-graph-dark.svg zombie-graph-light.svg; do
+              if ! git show "origin/output:${f}" > "${TMP_DIR}/prev_${f}" 2>/dev/null || ! cmp -s "${TMP_DIR}/prev_${f}" "${DIST_DIR}/${f}"; then
+                CHANGED=1
+                break
+              fi
+            done
+          else
+            CHANGED=1
+          fi
+          if [ "${CHANGED}" -eq 0 ]; then
+            echo "No changes in zombie SVGs — skipping push."
+            exit 0
           fi
           cd "${TMP_DIR}"
           git init -b output
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          cp "${NEW_SVG}" zombie-graph.svg
-          git add zombie-graph.svg
+          cp "${DIST_DIR}/zombie-graph.svg" "${DIST_DIR}/zombie-graph-dark.svg" "${DIST_DIR}/zombie-graph-light.svg" .
+          git add zombie-graph.svg zombie-graph-dark.svg zombie-graph-light.svg
           git commit -m "chore: update zombie survival graph"
           git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
           git push --force origin output
@@ -237,7 +243,11 @@ Oluşturulan SVG dosyasını profilinizin `README.md` dosyasına ekleyin:
 
 ```html
 <div align="center">
-  <img src="https://raw.githubusercontent.com/<YOUR_USERNAME>/<YOUR_USERNAME>/output/zombie-graph.svg" alt="My Zombie Survival Status" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/<YOUR_USERNAME>/<YOUR_USERNAME>/output/zombie-graph-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/<YOUR_USERNAME>/<YOUR_USERNAME>/output/zombie-graph-light.svg" />
+    <img src="https://raw.githubusercontent.com/<YOUR_USERNAME>/<YOUR_USERNAME>/output/zombie-graph-dark.svg" alt="My Zombie Survival Status" />
+  </picture>
 </div>
 ```
 
@@ -264,15 +274,8 @@ Controla cuántos zombis aparecen cada día con el parámetro `difficulty`:
 | `hard` | 3 – 6 | Mejor que hagas commits a diario |
 | `nightmare` | 5 – 10 | Presión extrema. Sin descanso. |
 
-### 🎨 Temas
-Personaliza el aspecto de tu SVG con el parámetro `theme`:
-
-| Valor | Estilo |
-|-------|--------|
-| `classic` | Los colores originales (verde neón, fondo oscuro, rojo carmesí) |
-| `cyberpunk` | Paleta cyberpunk magenta/púrpura neón (#ff00ff) sobre fondo oscuro |
-| `fallout` | Ámbar/naranja Pip-Boy sobre negro profundo |
-| `resident_evil` | Umbrella Corp — texto blanco, colores de peligro rojo intenso |
+### 🎨 Automatic Light & Dark Mode (Classic)
+Uses the signature **Classic** tactical radar palette and adapts automatically to GitHub's **Light** and **Dark** themes (`zombie-graph-light.svg`, `zombie-graph-dark.svg`, and auto-adaptive `zombie-graph.svg`).
 
 ### 🚀 Cómo Utilizar
 
@@ -287,7 +290,7 @@ on:
     branches:
       - main
     paths-ignore:
-      - "zombie-graph.svg"
+      - "zombie-graph*.svg"
   schedule:
     - cron: "0 0 * * *"
   workflow_dispatch:
@@ -311,28 +314,36 @@ jobs:
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           difficulty: normal      # easy | normal | hard | nightmare
-          theme: classic          # classic | cyberpunk | fallout | resident_evil
           timezone: UTC           # e.g. Europe/Istanbul, America/New_York
           output_path: dist/zombie-graph.svg
 
-      - name: Publish SVG to orphan 'output' branch (no fake daily commits on main)
+      - name: Publish SVGs to orphan 'output' branch (no fake daily commits on main)
         run: |
           set -euo pipefail
-          NEW_SVG="$(pwd)/dist/zombie-graph.svg"
+          DIST_DIR="$(pwd)/dist"
           TMP_DIR="$(mktemp -d)"
+          CHANGED=0
           if git ls-remote --exit-code --heads origin output >/dev/null 2>&1; then
             git fetch origin output --depth=1
-            if git show origin/output:zombie-graph.svg > "${TMP_DIR}/prev.svg" 2>/dev/null && cmp -s "${TMP_DIR}/prev.svg" "${NEW_SVG}"; then
-              echo "No changes in zombie-graph.svg — skipping push."
-              exit 0
-            fi
+            for f in zombie-graph.svg zombie-graph-dark.svg zombie-graph-light.svg; do
+              if ! git show "origin/output:${f}" > "${TMP_DIR}/prev_${f}" 2>/dev/null || ! cmp -s "${TMP_DIR}/prev_${f}" "${DIST_DIR}/${f}"; then
+                CHANGED=1
+                break
+              fi
+            done
+          else
+            CHANGED=1
+          fi
+          if [ "${CHANGED}" -eq 0 ]; then
+            echo "No changes in zombie SVGs — skipping push."
+            exit 0
           fi
           cd "${TMP_DIR}"
           git init -b output
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          cp "${NEW_SVG}" zombie-graph.svg
-          git add zombie-graph.svg
+          cp "${DIST_DIR}/zombie-graph.svg" "${DIST_DIR}/zombie-graph-dark.svg" "${DIST_DIR}/zombie-graph-light.svg" .
+          git add zombie-graph.svg zombie-graph-dark.svg zombie-graph-light.svg
           git commit -m "chore: update zombie survival graph"
           git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
           git push --force origin output
@@ -345,7 +356,11 @@ Añade el SVG generado al `README.md` de tu perfil:
 
 ```html
 <div align="center">
-  <img src="https://raw.githubusercontent.com/<YOUR_USERNAME>/<YOUR_USERNAME>/output/zombie-graph.svg" alt="My Zombie Survival Status" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/<YOUR_USERNAME>/<YOUR_USERNAME>/output/zombie-graph-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/<YOUR_USERNAME>/<YOUR_USERNAME>/output/zombie-graph-light.svg" />
+    <img src="https://raw.githubusercontent.com/<YOUR_USERNAME>/<YOUR_USERNAME>/output/zombie-graph-dark.svg" alt="My Zombie Survival Status" />
+  </picture>
 </div>
 ```
 
@@ -372,15 +387,8 @@ Steuere mit dem Parameter `difficulty`, wie viele Zombies täglich spawnen:
 | `hard` | 3 – 6 | Du solltest täglich committen |
 | `nightmare` | 5 – 10 | Extremer Druck. Keine Ruhe. |
 
-### 🎨 Themes
-Passe das Aussehen deiner SVG mit dem Parameter `theme` an:
-
-| Wert | Stil |
-|------|------|
-| `classic` | Die originalen Farben (Neongrün, dunkler Hintergrund, Dunkelrot) |
-| `cyberpunk` | Neon-Magenta/Lila (#ff00ff) Cyberpunk-Palette auf dunklem Hintergrund |
-| `fallout` | Pip-Boy Bernstein/Orange auf tiefem Schwarz |
-| `resident_evil` | Umbrella Corp — weißer Text, tiefrote Gefahrenfarben |
+### 🎨 Automatic Light & Dark Mode (Classic)
+Uses the signature **Classic** tactical radar palette and adapts automatically to GitHub's **Light** and **Dark** themes (`zombie-graph-light.svg`, `zombie-graph-dark.svg`, and auto-adaptive `zombie-graph.svg`).
 
 ### 🚀 Verwendung
 
@@ -395,7 +403,7 @@ on:
     branches:
       - main
     paths-ignore:
-      - "zombie-graph.svg"
+      - "zombie-graph*.svg"
   schedule:
     - cron: "0 0 * * *"
   workflow_dispatch:
@@ -419,28 +427,36 @@ jobs:
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           difficulty: normal      # easy | normal | hard | nightmare
-          theme: classic          # classic | cyberpunk | fallout | resident_evil
           timezone: UTC           # e.g. Europe/Istanbul, America/New_York
           output_path: dist/zombie-graph.svg
 
-      - name: Publish SVG to orphan 'output' branch (no fake daily commits on main)
+      - name: Publish SVGs to orphan 'output' branch (no fake daily commits on main)
         run: |
           set -euo pipefail
-          NEW_SVG="$(pwd)/dist/zombie-graph.svg"
+          DIST_DIR="$(pwd)/dist"
           TMP_DIR="$(mktemp -d)"
+          CHANGED=0
           if git ls-remote --exit-code --heads origin output >/dev/null 2>&1; then
             git fetch origin output --depth=1
-            if git show origin/output:zombie-graph.svg > "${TMP_DIR}/prev.svg" 2>/dev/null && cmp -s "${TMP_DIR}/prev.svg" "${NEW_SVG}"; then
-              echo "No changes in zombie-graph.svg — skipping push."
-              exit 0
-            fi
+            for f in zombie-graph.svg zombie-graph-dark.svg zombie-graph-light.svg; do
+              if ! git show "origin/output:${f}" > "${TMP_DIR}/prev_${f}" 2>/dev/null || ! cmp -s "${TMP_DIR}/prev_${f}" "${DIST_DIR}/${f}"; then
+                CHANGED=1
+                break
+              fi
+            done
+          else
+            CHANGED=1
+          fi
+          if [ "${CHANGED}" -eq 0 ]; then
+            echo "No changes in zombie SVGs — skipping push."
+            exit 0
           fi
           cd "${TMP_DIR}"
           git init -b output
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          cp "${NEW_SVG}" zombie-graph.svg
-          git add zombie-graph.svg
+          cp "${DIST_DIR}/zombie-graph.svg" "${DIST_DIR}/zombie-graph-dark.svg" "${DIST_DIR}/zombie-graph-light.svg" .
+          git add zombie-graph.svg zombie-graph-dark.svg zombie-graph-light.svg
           git commit -m "chore: update zombie survival graph"
           git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
           git push --force origin output
@@ -453,7 +469,11 @@ Füge die generierte SVG-Datei zur `README.md` deines Profils hinzu:
 
 ```html
 <div align="center">
-  <img src="https://raw.githubusercontent.com/<YOUR_USERNAME>/<YOUR_USERNAME>/output/zombie-graph.svg" alt="My Zombie Survival Status" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/<YOUR_USERNAME>/<YOUR_USERNAME>/output/zombie-graph-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/<YOUR_USERNAME>/<YOUR_USERNAME>/output/zombie-graph-light.svg" />
+    <img src="https://raw.githubusercontent.com/<YOUR_USERNAME>/<YOUR_USERNAME>/output/zombie-graph-dark.svg" alt="My Zombie Survival Status" />
+  </picture>
 </div>
 ```
 
@@ -480,15 +500,8 @@ Contrôlez le nombre de zombies par jour avec le paramètre `difficulty` :
 | `hard` | 3 – 6 | Mieux vaut commiter chaque jour |
 | `nightmare` | 5 – 10 | Pression extrême. Pas de repos. |
 
-### 🎨 Thèmes
-Personnalisez l'apparence de votre SVG avec le paramètre `theme` :
-
-| Valeur | Style |
-|--------|-------|
-| `classic` | Les couleurs d'origine (vert néon, fond sombre, rouge cramoisi) |
-| `cyberpunk` | La même palette néon-vert — personnalisable indépendamment |
-| `fallout` | Ambre/orange Pip-Boy sur noir profond |
-| `resident_evil` | Umbrella Corp — texte blanc, rouge danger intense |
+### 🎨 Automatic Light & Dark Mode (Classic)
+Uses the signature **Classic** tactical radar palette and adapts automatically to GitHub's **Light** and **Dark** themes (`zombie-graph-light.svg`, `zombie-graph-dark.svg`, and auto-adaptive `zombie-graph.svg`).
 
 ### 🚀 Comment l'utiliser
 
@@ -503,7 +516,7 @@ on:
     branches:
       - main
     paths-ignore:
-      - "zombie-graph.svg"
+      - "zombie-graph*.svg"
   schedule:
     - cron: "0 0 * * *"
   workflow_dispatch:
@@ -527,28 +540,36 @@ jobs:
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           difficulty: normal      # easy | normal | hard | nightmare
-          theme: classic          # classic | cyberpunk | fallout | resident_evil
           timezone: UTC           # e.g. Europe/Istanbul, America/New_York
           output_path: dist/zombie-graph.svg
 
-      - name: Publish SVG to orphan 'output' branch (no fake daily commits on main)
+      - name: Publish SVGs to orphan 'output' branch (no fake daily commits on main)
         run: |
           set -euo pipefail
-          NEW_SVG="$(pwd)/dist/zombie-graph.svg"
+          DIST_DIR="$(pwd)/dist"
           TMP_DIR="$(mktemp -d)"
+          CHANGED=0
           if git ls-remote --exit-code --heads origin output >/dev/null 2>&1; then
             git fetch origin output --depth=1
-            if git show origin/output:zombie-graph.svg > "${TMP_DIR}/prev.svg" 2>/dev/null && cmp -s "${TMP_DIR}/prev.svg" "${NEW_SVG}"; then
-              echo "No changes in zombie-graph.svg — skipping push."
-              exit 0
-            fi
+            for f in zombie-graph.svg zombie-graph-dark.svg zombie-graph-light.svg; do
+              if ! git show "origin/output:${f}" > "${TMP_DIR}/prev_${f}" 2>/dev/null || ! cmp -s "${TMP_DIR}/prev_${f}" "${DIST_DIR}/${f}"; then
+                CHANGED=1
+                break
+              fi
+            done
+          else
+            CHANGED=1
+          fi
+          if [ "${CHANGED}" -eq 0 ]; then
+            echo "No changes in zombie SVGs — skipping push."
+            exit 0
           fi
           cd "${TMP_DIR}"
           git init -b output
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          cp "${NEW_SVG}" zombie-graph.svg
-          git add zombie-graph.svg
+          cp "${DIST_DIR}/zombie-graph.svg" "${DIST_DIR}/zombie-graph-dark.svg" "${DIST_DIR}/zombie-graph-light.svg" .
+          git add zombie-graph.svg zombie-graph-dark.svg zombie-graph-light.svg
           git commit -m "chore: update zombie survival graph"
           git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
           git push --force origin output
@@ -561,7 +582,11 @@ Ajoutez le SVG généré au `README.md` de votre profil :
 
 ```html
 <div align="center">
-  <img src="https://raw.githubusercontent.com/<YOUR_USERNAME>/<YOUR_USERNAME>/output/zombie-graph.svg" alt="My Zombie Survival Status" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/<YOUR_USERNAME>/<YOUR_USERNAME>/output/zombie-graph-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/<YOUR_USERNAME>/<YOUR_USERNAME>/output/zombie-graph-light.svg" />
+    <img src="https://raw.githubusercontent.com/<YOUR_USERNAME>/<YOUR_USERNAME>/output/zombie-graph-dark.svg" alt="My Zombie Survival Status" />
+  </picture>
 </div>
 ```
 
@@ -588,15 +613,8 @@ Controlla quanti zombie appaiono ogni giorno con il parametro `difficulty`:
 | `hard` | 3 – 6 | Meglio fare commit ogni giorno |
 | `nightmare` | 5 – 10 | Pressione estrema. Nessuna tregua. |
 
-### 🎨 Temi
-Personalizza l'aspetto del tuo SVG con il parametro `theme`:
-
-| Valore | Stile |
-|--------|-------|
-| `classic` | I colori originali (verde neon, sfondo scuro, rosso cremisi) |
-| `cyberpunk` | La stessa palette neon-verde — personalizzabile indipendentemente |
-| `fallout` | Ambra/arancio Pip-Boy su nero profondo |
-| `resident_evil` | Umbrella Corp — testo bianco, colori pericolo rosso intenso |
+### 🎨 Automatic Light & Dark Mode (Classic)
+Uses the signature **Classic** tactical radar palette and adapts automatically to GitHub's **Light** and **Dark** themes (`zombie-graph-light.svg`, `zombie-graph-dark.svg`, and auto-adaptive `zombie-graph.svg`).
 
 ### 🚀 Come Usarlo
 
@@ -611,7 +629,7 @@ on:
     branches:
       - main
     paths-ignore:
-      - "zombie-graph.svg"
+      - "zombie-graph*.svg"
   schedule:
     - cron: "0 0 * * *"
   workflow_dispatch:
@@ -635,28 +653,36 @@ jobs:
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           difficulty: normal      # easy | normal | hard | nightmare
-          theme: classic          # classic | cyberpunk | fallout | resident_evil
           timezone: UTC           # e.g. Europe/Istanbul, America/New_York
           output_path: dist/zombie-graph.svg
 
-      - name: Publish SVG to orphan 'output' branch (no fake daily commits on main)
+      - name: Publish SVGs to orphan 'output' branch (no fake daily commits on main)
         run: |
           set -euo pipefail
-          NEW_SVG="$(pwd)/dist/zombie-graph.svg"
+          DIST_DIR="$(pwd)/dist"
           TMP_DIR="$(mktemp -d)"
+          CHANGED=0
           if git ls-remote --exit-code --heads origin output >/dev/null 2>&1; then
             git fetch origin output --depth=1
-            if git show origin/output:zombie-graph.svg > "${TMP_DIR}/prev.svg" 2>/dev/null && cmp -s "${TMP_DIR}/prev.svg" "${NEW_SVG}"; then
-              echo "No changes in zombie-graph.svg — skipping push."
-              exit 0
-            fi
+            for f in zombie-graph.svg zombie-graph-dark.svg zombie-graph-light.svg; do
+              if ! git show "origin/output:${f}" > "${TMP_DIR}/prev_${f}" 2>/dev/null || ! cmp -s "${TMP_DIR}/prev_${f}" "${DIST_DIR}/${f}"; then
+                CHANGED=1
+                break
+              fi
+            done
+          else
+            CHANGED=1
+          fi
+          if [ "${CHANGED}" -eq 0 ]; then
+            echo "No changes in zombie SVGs — skipping push."
+            exit 0
           fi
           cd "${TMP_DIR}"
           git init -b output
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          cp "${NEW_SVG}" zombie-graph.svg
-          git add zombie-graph.svg
+          cp "${DIST_DIR}/zombie-graph.svg" "${DIST_DIR}/zombie-graph-dark.svg" "${DIST_DIR}/zombie-graph-light.svg" .
+          git add zombie-graph.svg zombie-graph-dark.svg zombie-graph-light.svg
           git commit -m "chore: update zombie survival graph"
           git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
           git push --force origin output
@@ -669,7 +695,11 @@ Aggiungi l'SVG generato al `README.md` del tuo profilo:
 
 ```html
 <div align="center">
-  <img src="https://raw.githubusercontent.com/<YOUR_USERNAME>/<YOUR_USERNAME>/output/zombie-graph.svg" alt="My Zombie Survival Status" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/<YOUR_USERNAME>/<YOUR_USERNAME>/output/zombie-graph-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/<YOUR_USERNAME>/<YOUR_USERNAME>/output/zombie-graph-light.svg" />
+    <img src="https://raw.githubusercontent.com/<YOUR_USERNAME>/<YOUR_USERNAME>/output/zombie-graph-dark.svg" alt="My Zombie Survival Status" />
+  </picture>
 </div>
 ```
 
@@ -696,15 +726,8 @@ Controle quantos zumbis aparecem por dia com o parâmetro `difficulty`:
 | `hard` | 3 – 6 | Melhor fazer commits todo dia |
 | `nightmare` | 5 – 10 | Pressão extrema. Sem descanso. |
 
-### 🎨 Temas
-Personalize a aparência do seu SVG com o parâmetro `theme`:
-
-| Valor | Estilo |
-|-------|--------|
-| `classic` | As cores originais (verde neon, fundo escuro, vermelho carmesim) |
-| `cyberpunk` | Paleta cyberpunk magenta/roxo neon (#ff00ff) em fundo escuro |
-| `fallout` | Âmbar/laranja Pip-Boy sobre preto profundo |
-| `resident_evil` | Umbrella Corp — texto branco, cores de perigo vermelho intenso |
+### 🎨 Automatic Light & Dark Mode (Classic)
+Uses the signature **Classic** tactical radar palette and adapts automatically to GitHub's **Light** and **Dark** themes (`zombie-graph-light.svg`, `zombie-graph-dark.svg`, and auto-adaptive `zombie-graph.svg`).
 
 ### 🚀 Como Usar
 
@@ -719,7 +742,7 @@ on:
     branches:
       - main
     paths-ignore:
-      - "zombie-graph.svg"
+      - "zombie-graph*.svg"
   schedule:
     - cron: "0 0 * * *"
   workflow_dispatch:
@@ -743,28 +766,36 @@ jobs:
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           difficulty: normal      # easy | normal | hard | nightmare
-          theme: classic          # classic | cyberpunk | fallout | resident_evil
           timezone: UTC           # e.g. Europe/Istanbul, America/New_York
           output_path: dist/zombie-graph.svg
 
-      - name: Publish SVG to orphan 'output' branch (no fake daily commits on main)
+      - name: Publish SVGs to orphan 'output' branch (no fake daily commits on main)
         run: |
           set -euo pipefail
-          NEW_SVG="$(pwd)/dist/zombie-graph.svg"
+          DIST_DIR="$(pwd)/dist"
           TMP_DIR="$(mktemp -d)"
+          CHANGED=0
           if git ls-remote --exit-code --heads origin output >/dev/null 2>&1; then
             git fetch origin output --depth=1
-            if git show origin/output:zombie-graph.svg > "${TMP_DIR}/prev.svg" 2>/dev/null && cmp -s "${TMP_DIR}/prev.svg" "${NEW_SVG}"; then
-              echo "No changes in zombie-graph.svg — skipping push."
-              exit 0
-            fi
+            for f in zombie-graph.svg zombie-graph-dark.svg zombie-graph-light.svg; do
+              if ! git show "origin/output:${f}" > "${TMP_DIR}/prev_${f}" 2>/dev/null || ! cmp -s "${TMP_DIR}/prev_${f}" "${DIST_DIR}/${f}"; then
+                CHANGED=1
+                break
+              fi
+            done
+          else
+            CHANGED=1
+          fi
+          if [ "${CHANGED}" -eq 0 ]; then
+            echo "No changes in zombie SVGs — skipping push."
+            exit 0
           fi
           cd "${TMP_DIR}"
           git init -b output
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          cp "${NEW_SVG}" zombie-graph.svg
-          git add zombie-graph.svg
+          cp "${DIST_DIR}/zombie-graph.svg" "${DIST_DIR}/zombie-graph-dark.svg" "${DIST_DIR}/zombie-graph-light.svg" .
+          git add zombie-graph.svg zombie-graph-dark.svg zombie-graph-light.svg
           git commit -m "chore: update zombie survival graph"
           git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
           git push --force origin output
@@ -777,7 +808,11 @@ Adicione o SVG gerado ao `README.md` do seu perfil:
 
 ```html
 <div align="center">
-  <img src="https://raw.githubusercontent.com/<YOUR_USERNAME>/<YOUR_USERNAME>/output/zombie-graph.svg" alt="My Zombie Survival Status" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/<YOUR_USERNAME>/<YOUR_USERNAME>/output/zombie-graph-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/<YOUR_USERNAME>/<YOUR_USERNAME>/output/zombie-graph-light.svg" />
+    <img src="https://raw.githubusercontent.com/<YOUR_USERNAME>/<YOUR_USERNAME>/output/zombie-graph-dark.svg" alt="My Zombie Survival Status" />
+  </picture>
 </div>
 ```
 
@@ -804,15 +839,8 @@ Adicione o SVG gerado ao `README.md` do seu perfil:
 | `hard` | 3 – 6 | Лучше делайте коммиты ежедневно |
 | `nightmare` | 5 – 10 | Экстремальное давление. Без отдыха. |
 
-### 🎨 Темы
-Настройте внешний вид SVG с помощью параметра `theme`:
-
-| Значение | Стиль |
-|----------|-------|
-| `classic` | Оригинальные цвета (неоновый зелёный, тёмный фон, тёмно-красный) |
-| `cyberpunk` | Неоново-пурпурная (#ff00ff) киберпанк-палитра на тёмном фоне |
-| `fallout` | Янтарный/оранжевый Pip-Boy на глубоком чёрном |
-| `resident_evil` | Umbrella Corp — белый текст, насыщенный красный для опасности |
+### 🎨 Automatic Light & Dark Mode (Classic)
+Uses the signature **Classic** tactical radar palette and adapts automatically to GitHub's **Light** and **Dark** themes (`zombie-graph-light.svg`, `zombie-graph-dark.svg`, and auto-adaptive `zombie-graph.svg`).
 
 ### 🚀 Как Использовать
 
@@ -827,7 +855,7 @@ on:
     branches:
       - main
     paths-ignore:
-      - "zombie-graph.svg"
+      - "zombie-graph*.svg"
   schedule:
     - cron: "0 0 * * *"
   workflow_dispatch:
@@ -851,28 +879,36 @@ jobs:
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           difficulty: normal      # easy | normal | hard | nightmare
-          theme: classic          # classic | cyberpunk | fallout | resident_evil
           timezone: UTC           # e.g. Europe/Istanbul, America/New_York
           output_path: dist/zombie-graph.svg
 
-      - name: Publish SVG to orphan 'output' branch (no fake daily commits on main)
+      - name: Publish SVGs to orphan 'output' branch (no fake daily commits on main)
         run: |
           set -euo pipefail
-          NEW_SVG="$(pwd)/dist/zombie-graph.svg"
+          DIST_DIR="$(pwd)/dist"
           TMP_DIR="$(mktemp -d)"
+          CHANGED=0
           if git ls-remote --exit-code --heads origin output >/dev/null 2>&1; then
             git fetch origin output --depth=1
-            if git show origin/output:zombie-graph.svg > "${TMP_DIR}/prev.svg" 2>/dev/null && cmp -s "${TMP_DIR}/prev.svg" "${NEW_SVG}"; then
-              echo "No changes in zombie-graph.svg — skipping push."
-              exit 0
-            fi
+            for f in zombie-graph.svg zombie-graph-dark.svg zombie-graph-light.svg; do
+              if ! git show "origin/output:${f}" > "${TMP_DIR}/prev_${f}" 2>/dev/null || ! cmp -s "${TMP_DIR}/prev_${f}" "${DIST_DIR}/${f}"; then
+                CHANGED=1
+                break
+              fi
+            done
+          else
+            CHANGED=1
+          fi
+          if [ "${CHANGED}" -eq 0 ]; then
+            echo "No changes in zombie SVGs — skipping push."
+            exit 0
           fi
           cd "${TMP_DIR}"
           git init -b output
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          cp "${NEW_SVG}" zombie-graph.svg
-          git add zombie-graph.svg
+          cp "${DIST_DIR}/zombie-graph.svg" "${DIST_DIR}/zombie-graph-dark.svg" "${DIST_DIR}/zombie-graph-light.svg" .
+          git add zombie-graph.svg zombie-graph-dark.svg zombie-graph-light.svg
           git commit -m "chore: update zombie survival graph"
           git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
           git push --force origin output
@@ -885,7 +921,11 @@ jobs:
 
 ```html
 <div align="center">
-  <img src="https://raw.githubusercontent.com/<YOUR_USERNAME>/<YOUR_USERNAME>/output/zombie-graph.svg" alt="My Zombie Survival Status" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/<YOUR_USERNAME>/<YOUR_USERNAME>/output/zombie-graph-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/<YOUR_USERNAME>/<YOUR_USERNAME>/output/zombie-graph-light.svg" />
+    <img src="https://raw.githubusercontent.com/<YOUR_USERNAME>/<YOUR_USERNAME>/output/zombie-graph-dark.svg" alt="My Zombie Survival Status" />
+  </picture>
 </div>
 ```
 
@@ -912,15 +952,8 @@ Bepaal hoeveel zombies er dagelijks spawnen met de parameter `difficulty`:
 | `hard` | 3 – 6 | Beter dagelijks committen |
 | `nightmare` | 5 – 10 | Extreme druk. Geen rust. |
 
-### 🎨 Thema's
-Pas het uiterlijk van je SVG aan met de parameter `theme`:
-
-| Waarde | Stijl |
-|--------|-------|
-| `classic` | De originele kleuren (neongroen, donkere achtergrond, donkerrood) |
-| `cyberpunk` | Neon magenta/paarse (#ff00ff) cyberpunk-palet op donkere achtergrond |
-| `fallout` | Pip-Boy amber/oranje op diep zwart |
-| `resident_evil` | Umbrella Corp — witte tekst, dieprode gevaarskleur |
+### 🎨 Automatic Light & Dark Mode (Classic)
+Uses the signature **Classic** tactical radar palette and adapts automatically to GitHub's **Light** and **Dark** themes (`zombie-graph-light.svg`, `zombie-graph-dark.svg`, and auto-adaptive `zombie-graph.svg`).
 
 ### 🚀 Hoe te Gebruiken
 
@@ -935,7 +968,7 @@ on:
     branches:
       - main
     paths-ignore:
-      - "zombie-graph.svg"
+      - "zombie-graph*.svg"
   schedule:
     - cron: "0 0 * * *"
   workflow_dispatch:
@@ -959,28 +992,36 @@ jobs:
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           difficulty: normal      # easy | normal | hard | nightmare
-          theme: classic          # classic | cyberpunk | fallout | resident_evil
           timezone: UTC           # e.g. Europe/Istanbul, America/New_York
           output_path: dist/zombie-graph.svg
 
-      - name: Publish SVG to orphan 'output' branch (no fake daily commits on main)
+      - name: Publish SVGs to orphan 'output' branch (no fake daily commits on main)
         run: |
           set -euo pipefail
-          NEW_SVG="$(pwd)/dist/zombie-graph.svg"
+          DIST_DIR="$(pwd)/dist"
           TMP_DIR="$(mktemp -d)"
+          CHANGED=0
           if git ls-remote --exit-code --heads origin output >/dev/null 2>&1; then
             git fetch origin output --depth=1
-            if git show origin/output:zombie-graph.svg > "${TMP_DIR}/prev.svg" 2>/dev/null && cmp -s "${TMP_DIR}/prev.svg" "${NEW_SVG}"; then
-              echo "No changes in zombie-graph.svg — skipping push."
-              exit 0
-            fi
+            for f in zombie-graph.svg zombie-graph-dark.svg zombie-graph-light.svg; do
+              if ! git show "origin/output:${f}" > "${TMP_DIR}/prev_${f}" 2>/dev/null || ! cmp -s "${TMP_DIR}/prev_${f}" "${DIST_DIR}/${f}"; then
+                CHANGED=1
+                break
+              fi
+            done
+          else
+            CHANGED=1
+          fi
+          if [ "${CHANGED}" -eq 0 ]; then
+            echo "No changes in zombie SVGs — skipping push."
+            exit 0
           fi
           cd "${TMP_DIR}"
           git init -b output
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          cp "${NEW_SVG}" zombie-graph.svg
-          git add zombie-graph.svg
+          cp "${DIST_DIR}/zombie-graph.svg" "${DIST_DIR}/zombie-graph-dark.svg" "${DIST_DIR}/zombie-graph-light.svg" .
+          git add zombie-graph.svg zombie-graph-dark.svg zombie-graph-light.svg
           git commit -m "chore: update zombie survival graph"
           git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
           git push --force origin output
@@ -993,7 +1034,11 @@ Voeg de gegenereerde SVG toe aan de `README.md` van je profiel:
 
 ```html
 <div align="center">
-  <img src="https://raw.githubusercontent.com/<YOUR_USERNAME>/<YOUR_USERNAME>/output/zombie-graph.svg" alt="My Zombie Survival Status" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/<YOUR_USERNAME>/<YOUR_USERNAME>/output/zombie-graph-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/<YOUR_USERNAME>/<YOUR_USERNAME>/output/zombie-graph-light.svg" />
+    <img src="https://raw.githubusercontent.com/<YOUR_USERNAME>/<YOUR_USERNAME>/output/zombie-graph-dark.svg" alt="My Zombie Survival Status" />
+  </picture>
 </div>
 ```
 
@@ -1020,15 +1065,8 @@ Kontroluj liczbę zombie pojawiających się każdego dnia za pomocą parametru 
 | `hard` | 3 – 6 | Lepiej commitować codziennie |
 | `nightmare` | 5 – 10 | Ekstremalna presja. Bez odpoczynku. |
 
-### 🎨 Motywy
-Dostosuj wygląd swojego SVG za pomocą parametru `theme`:
-
-| Wartość | Styl |
-|---------|------|
-| `classic` | Oryginalne kolory (neonowa zieleń, ciemne tło, ciemnoczerwony) |
-| `cyberpunk` | Ta sama paleta neonowej zieleni — niezależnie konfigurowalna |
-| `fallout` | Bursztynowy/pomarańczowy Pip-Boy na głębokiej czerni |
-| `resident_evil` | Umbrella Corp — biały tekst, głęboka czerwień dla zagrożenia |
+### 🎨 Automatic Light & Dark Mode (Classic)
+Uses the signature **Classic** tactical radar palette and adapts automatically to GitHub's **Light** and **Dark** themes (`zombie-graph-light.svg`, `zombie-graph-dark.svg`, and auto-adaptive `zombie-graph.svg`).
 
 ### 🚀 Jak Używać
 
@@ -1043,7 +1081,7 @@ on:
     branches:
       - main
     paths-ignore:
-      - "zombie-graph.svg"
+      - "zombie-graph*.svg"
   schedule:
     - cron: "0 0 * * *"
   workflow_dispatch:
@@ -1067,28 +1105,36 @@ jobs:
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           difficulty: normal      # easy | normal | hard | nightmare
-          theme: classic          # classic | cyberpunk | fallout | resident_evil
           timezone: UTC           # e.g. Europe/Istanbul, America/New_York
           output_path: dist/zombie-graph.svg
 
-      - name: Publish SVG to orphan 'output' branch (no fake daily commits on main)
+      - name: Publish SVGs to orphan 'output' branch (no fake daily commits on main)
         run: |
           set -euo pipefail
-          NEW_SVG="$(pwd)/dist/zombie-graph.svg"
+          DIST_DIR="$(pwd)/dist"
           TMP_DIR="$(mktemp -d)"
+          CHANGED=0
           if git ls-remote --exit-code --heads origin output >/dev/null 2>&1; then
             git fetch origin output --depth=1
-            if git show origin/output:zombie-graph.svg > "${TMP_DIR}/prev.svg" 2>/dev/null && cmp -s "${TMP_DIR}/prev.svg" "${NEW_SVG}"; then
-              echo "No changes in zombie-graph.svg — skipping push."
-              exit 0
-            fi
+            for f in zombie-graph.svg zombie-graph-dark.svg zombie-graph-light.svg; do
+              if ! git show "origin/output:${f}" > "${TMP_DIR}/prev_${f}" 2>/dev/null || ! cmp -s "${TMP_DIR}/prev_${f}" "${DIST_DIR}/${f}"; then
+                CHANGED=1
+                break
+              fi
+            done
+          else
+            CHANGED=1
+          fi
+          if [ "${CHANGED}" -eq 0 ]; then
+            echo "No changes in zombie SVGs — skipping push."
+            exit 0
           fi
           cd "${TMP_DIR}"
           git init -b output
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          cp "${NEW_SVG}" zombie-graph.svg
-          git add zombie-graph.svg
+          cp "${DIST_DIR}/zombie-graph.svg" "${DIST_DIR}/zombie-graph-dark.svg" "${DIST_DIR}/zombie-graph-light.svg" .
+          git add zombie-graph.svg zombie-graph-dark.svg zombie-graph-light.svg
           git commit -m "chore: update zombie survival graph"
           git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
           git push --force origin output
@@ -1101,6 +1147,10 @@ Dodaj wygenerowany plik SVG do `README.md` w swoim profilu:
 
 ```html
 <div align="center">
-  <img src="https://raw.githubusercontent.com/<YOUR_USERNAME>/<YOUR_USERNAME>/output/zombie-graph.svg" alt="My Zombie Survival Status" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/<YOUR_USERNAME>/<YOUR_USERNAME>/output/zombie-graph-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/<YOUR_USERNAME>/<YOUR_USERNAME>/output/zombie-graph-light.svg" />
+    <img src="https://raw.githubusercontent.com/<YOUR_USERNAME>/<YOUR_USERNAME>/output/zombie-graph-dark.svg" alt="My Zombie Survival Status" />
+  </picture>
 </div>
 ```

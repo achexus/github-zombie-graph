@@ -1,5 +1,5 @@
 name: 'GitHub Zombie Survival Graph'
-description: 'Transform your standard GitHub contribution graph into a post-apocalyptic tactical survival system.'
+description: 'Transform your standard GitHub contribution graph into a classic post-apocalyptic tactical survival system with automatic light/dark mode.'
 branding:
   icon: 'activity'
   color: 'green'
@@ -16,10 +16,6 @@ inputs:
     description: 'Zombie spawn difficulty: easy, normal, hard, nightmare'
     required: false
     default: 'normal'
-  theme:
-    description: 'Color theme for the SVG: classic, cyberpunk, fallout, resident_evil'
-    required: false
-    default: 'classic'
   timezone:
     description: 'IANA timezone for resolving today (e.g. UTC, Europe/Istanbul, America/New_York)'
     required: false
@@ -29,13 +25,9 @@ inputs:
     required: false
     default: ''
   output_path:
-    description: 'Output SVG file path (default: zombie-graph.svg)'
+    description: 'Base output SVG path (generates <name>.svg, <name>-dark.svg, and <name>-light.svg)'
     required: false
     default: 'zombie-graph.svg'
-  generate_all_themes:
-    description: 'Set to "true" to also output SVG files for every theme'
-    required: false
-    default: 'false'
 
 runs:
   using: "composite"
@@ -51,9 +43,7 @@ runs:
         GITHUB_TOKEN: ${{ inputs.github_token }}
         GITHUB_USERNAME: ${{ inputs.github_username }}
         GITHUB_DIFFICULTY: ${{ inputs.difficulty }}
-        GITHUB_THEME: ${{ inputs.theme }}
         GITHUB_TIMEZONE: ${{ inputs.timezone }}
         GITHUB_START_DATE: ${{ inputs.start_date }}
         GITHUB_OUTPUT_PATH: ${{ inputs.output_path }}
-        GITHUB_GENERATE_ALL_THEMES: ${{ inputs.generate_all_themes }}
       run: python "${{ github.action_path }}/zombie.py"
